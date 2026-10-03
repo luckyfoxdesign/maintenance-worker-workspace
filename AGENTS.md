@@ -1,6 +1,6 @@
-# [project-name] Workspace — Agent Instructions
+# maintenance-worker Workspace — Agent Instructions
 
-`dev/[project-name]/` stores agent context/tasks/docs. Code repos `app/`, `landing/`, and `nginx/` are gitignored; search explicit repo paths and use task paths like `app/src/...`.
+`dev/maintenance-worker-workspace/` stores agent context/tasks/docs for `maintenance-worker`. The only code repo, `app/` (private worker repo), is gitignored; search explicit repo paths and use task paths like `app/bin/mw`.
 
 ## Local Permissions
 
@@ -10,10 +10,10 @@
 
 ## Security
 
-- Never hardcode, print, or log secrets. Keep them only in untracked `.env`; document placeholders in `.env.example`. Never use `echo $SECRET`, `env`, `printenv`, or `docker compose config`; validate with `config --quiet`.
+- Never hardcode, print, or log secrets. Keep them only in GitHub Actions secrets of `app/` or untracked `.env`; document placeholders in `.env.example`. Never use `echo $SECRET`, `env`, `printenv`, or `docker compose config`; validate with `config --quiet`.
 - Validate external input at boundaries; use parameterized queries; never interpolate user data into shell commands or HTML.
 - Use least-privilege containers: no privileged/host network, publish only required ports, prefer non-root images and maintained dependencies.
-- Start SSH read-only (`ps`, logs, `git log`). Firewall, `sshd_config`, TLS, users, and server `.env` require explicit scope. Never weaken nginx HTTPS/security/rate limits as a side effect.
+- Start SSH read-only (`ps`, logs, `git log`). Firewall, `sshd_config`, TLS, users, and server `.env` require explicit scope.
 - Before deploy, run `docs/runbook-prod.md` checks and inspect the outgoing diff for secrets/debug leftovers.
 
 <a id="create-task-equivalent"></a>
@@ -85,4 +85,4 @@ Workspace `docs/` is product documentation; rules live in `docs/folder-rules.md`
 
 ## LLM Memory
 
-Auto-memory is keyed to `dev/[project-name]/`. Tag new facts with `app`, `landing`, `nginx`, or `workspace` unless workspace-wide.
+Auto-memory is keyed to `dev/maintenance-worker-workspace/`. Tag new facts with `app` or `workspace` unless workspace-wide.

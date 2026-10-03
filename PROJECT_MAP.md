@@ -2,7 +2,7 @@
 <!-- Aggregates repo maps. Repo internals live in <repo>/PROJECT_MAP.md. -->
 <!-- Read this before scanning the workspace. -->
 
-Top-level map for the `[project-name]` workspace.
+Top-level map for the `maintenance-worker` workspace.
 
 ## Map Contract
 
@@ -17,7 +17,7 @@ Top-level map for the `[project-name]` workspace.
 ## Workspace Layout
 
 ```text
-dev/[project-name]/
+dev/maintenance-worker-workspace/
 ├── AGENTS.md, CLAUDE.md, PROJECT_MAP.md
 ├── docs/                     # product docs; docs/wip is gitignored
 ├── scripts/                  # workspace scripts, including update-project-map.sh
@@ -25,9 +25,7 @@ dev/[project-name]/
 ├── .claude/skills/           # Claude links to shared skills
 ├── .claude/commands/         # Claude command adapters
 ├── _templates/sub-repo/      # template for new code repos
-├── app/PROJECT_MAP.md        # app repo, has its own update-project-map.sh
-├── landing/PROJECT_MAP.md    # landing repo, has its own update-project-map.sh
-└── nginx/PROJECT_MAP.md      # nginx repo, has its own update-project-map.sh
+└── app/PROJECT_MAP.md        # private worker repo, has its own update-project-map.sh
 ```
 
 ## Adding A Code Repo
@@ -38,40 +36,22 @@ After `git init <repo-name>`, copy the template:
 cp -r _templates/sub-repo/. <repo-name>/
 ```
 
-Then replace `[project-name]` and `[repo-name]`, fill `CLAUDE.md`, `AGENTS.md`, `PROJECT_MAP.md`, and implement or stub `<repo>/scripts/update-project-map.sh`.
+Then replace the template placeholders (project name `maintenance-worker`, workspace path `dev/maintenance-worker-workspace`, `[repo-name]`), fill `CLAUDE.md`, `AGENTS.md`, `PROJECT_MAP.md`, and implement or stub `<repo>/scripts/update-project-map.sh`.
 
 ## Repos
 
 | Repo | Map | Status |
 |---|---|---|
-| app | `app/PROJECT_MAP.md` | — |
-| landing | `landing/PROJECT_MAP.md` | — |
-| nginx | `nginx/PROJECT_MAP.md` | — |
+| app | `app/PROJECT_MAP.md` | private; created by task `03-10-26-app-02-worker-repo-and-registry` |
 
 ## app
 
-See `app/PROJECT_MAP.md`.
+Worker code: `mw` CLI, project registry, Renovate and vulnerability-scan workflows. See `app/PROJECT_MAP.md`.
 
 ```bash
-cd app
-docker compose up
-docker compose run --rm test
-docker compose run --rm lint
+bash app/scripts/verify.sh    # gate: all checks in Docker
+app/bin/mw --help             # mw runs on the host: bash, git, gh, jq
 ```
-
-## landing
-
-See `landing/PROJECT_MAP.md`.
-
-```bash
-cd landing
-docker compose up
-docker compose run --rm build
-```
-
-## nginx
-
-See `nginx/PROJECT_MAP.md`.
 
 ## Active Tasks
 

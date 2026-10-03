@@ -1,25 +1,37 @@
 # Local Development Runbook
 
-<!-- TEMPLATE: replace repo names, commands, and ports for your stack. Delete this comment after setup. -->
-
-Local development commands for `[project-name]`. The workspace itself is not deployed.
+Local commands for `maintenance-worker`. The workspace itself is not deployed.
 
 ## app
 
+Code checks run only in Docker:
+
 ```bash
+bash app/scripts/verify.sh       # single gate: every check, in order
 cd app
-docker compose up
-docker compose run --rm test
-docker compose run --rm lint
-# Add migration/seed commands if needed.
+docker compose run --rm lint     # shellcheck
+docker compose run --rm test     # bats
 ```
 
-<!-- If compose uses a fixed `name:`, note it here so volumes/networks do not depend on the parent directory name. -->
+Exact services and commands: `app/PROJECT_MAP.md`.
 
-## nginx
+## mw on the host
 
-Production nginx lives in the `nginx/` repo. It usually runs only in production, not locally.
+`mw` is plain bash and runs on the host, not in Docker. It needs only these tools:
 
-Details: `nginx/README.md`.
+| Tool | On macOS |
+|---|---|
+| bash | `/bin/bash` 3.2: `mw` must not rely on bash 4+ features |
+| git | `/usr/bin/git` |
+| gh | Homebrew; sign in once with `gh auth login` |
+| jq | `/usr/bin/jq`, built into macOS 15 |
 
-<!-- Add sections for other repos, such as landing/admin, as they appear. -->
+```bash
+app/bin/mw --help
+app/bin/mw list
+app/bin/mw status
+```
+
+`mw` acts as the signed-in `gh` user and calls GitHub only over REST (`gh api`): the same scripts run in Claude routines, where GraphQL is cut down.
+
+Connecting a project and secrets: `docs/runbook-prod.md`.

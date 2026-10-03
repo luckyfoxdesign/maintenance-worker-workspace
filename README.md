@@ -1,18 +1,18 @@
-# LLM Settings Workspace Template
+# maintenance-worker Workspace
 
-Template for a local LLM-friendly workspace that keeps product docs, task flow, and shared agent context separate from code repos.
+Workspace for `maintenance-worker`, which keeps dependencies of connected projects updated with minimal manual work: Renovate opens update PRs, vuelta finds vulnerabilities, a Claude routine fixes what breaks and opens a fix PR, and a human merges it. Design: `docs/product/architecture/maintenance-worker.md`.
 
-Code repos live as independent git repos inside this workspace, for example:
+This workspace repo is public and holds docs, tasks, and agent context. The worker code is the private repo `app/`, an independent git repo inside the workspace:
 
 ```text
-dev/[project-name]/
-├── app/
-├── landing/
-├── nginx/
+dev/maintenance-worker-workspace/
+├── app/          # private worker repo: mw CLI, registry, workflows
 └── docs/
 ```
 
-This workspace repo is not deployed. It exists to organize context, tasks, docs, and repeatable agent workflows.
+Nothing here is deployed to servers: the worker runs in GitHub Actions of `app/` and in Claude routines (`docs/runbook-prod.md`). Docs never name connected projects or show registry contents; the project list lives only in the private registry.
+
+The workspace is built from llm-settings-template; the sections below describe the task flow it brings.
 
 ## Core Idea
 
@@ -35,24 +35,23 @@ The task lifecycle is written once and consumed by any agent:
 
 ## Start Here
 
-After cloning:
+After cloning this workspace into `dev/maintenance-worker-workspace/`:
 
-1. Replace `[project-name]` placeholders in root docs.
-2. Run:
+1. Create the local folders, including the gitignored `docs/wip/`:
 
 ```bash
 bash scripts/init-workspace.sh
 ```
 
-3. For each code repo, create or clone it under the workspace.
-4. Copy the repo template into each code repo:
+2. Clone the private worker repo into `app/` (owner access only).
+3. Run both gates:
 
 ```bash
-cp -r _templates/sub-repo/. app/
+bash scripts/verify.sh          # workspace validators
+bash app/scripts/verify.sh      # worker checks, in Docker
 ```
 
-5. Fill each repo's `AGENTS.md`, `CLAUDE.md`, `PROJECT_MAP.md`, `scripts/update-project-map.sh`, and `scripts/verify.sh`.
-6. Keep workspace `PROJECT_MAP.md` as an aggregator only. Repo internals belong in `<repo>/PROJECT_MAP.md`.
+Host tools and `mw`: `docs/runbook-local.md`. A new code repo starts from `_templates/sub-repo/` (`PROJECT_MAP.md` → Adding A Code Repo). Keep workspace `PROJECT_MAP.md` as an aggregator only. Repo internals belong in `<repo>/PROJECT_MAP.md`.
 
 The template ships `<repo>/scripts/verify.sh` as a TODO stub that **fails until you fill it in**. That is deliberate: a repo with no real gate should not be able to close tasks.
 
@@ -91,7 +90,7 @@ docs/
     └── vision/       # product vision
 ```
 
-Task files are named `dd-mm-yy-<project>-<slug>.md`, where `<project>` is `app`, `landing`, `nginx`, `workspace`, or `cross`.
+Task files are named `dd-mm-yy-<project>-<slug>.md`, where `<project>` is `app`, `landing`, `nginx`, `workspace`, or `cross`; this workspace uses `app` and `workspace`.
 
 Use:
 
@@ -116,7 +115,7 @@ Three layers, each owned by exactly one place, nothing duplicated:
 | Gates | `scripts/verify.sh`, `<repo>/scripts/verify.sh` | Concrete pass/fail commands |
 | Contract | The task file in `docs/wip/` | Per-task goal, non-goals, invariants, budget, verification |
 
-The protocol is written once. Gates are repo-specific, because only `app/`, `landing/`, and `nginx/` know their own test, lint, type-check, and build commands. Each repo exposes exactly one entrypoint that runs its gates in order and exits non-zero on the first failure:
+The protocol is written once. Gates are repo-specific, because only a code repo such as `app/` knows its own test, lint, type-check, and build commands. Each repo exposes exactly one entrypoint that runs its gates in order and exits non-zero on the first failure:
 
 ```bash
 bash <repo>/scripts/verify.sh    # code repos — runs in Docker
@@ -195,7 +194,7 @@ Setup and generated indexes:
 - Do not run destructive commands unless explicitly requested.
 - Never commit or log secrets.
 - On the server: inspect before modifying; firewall, sshd, TLS, and server `.env` are off-limits unless the task explicitly asks.
-- Before deploy: pre-deploy checks in `docs/runbook-prod.md` (tests, lint, prod build, diff review).
+- Before deploy, which here is a push to `main` of `app/`: pre-deploy checks in `docs/runbook-prod.md` (verify, diff review).
 
 See `AGENTS.md` → Security for the exact policy.
 

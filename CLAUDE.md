@@ -1,27 +1,26 @@
-# [project-name] Workspace
+# maintenance-worker Workspace
 
-This repo stores shared LLM context, task docs, and product docs for `[project-name]`.
+This repo stores shared LLM context, task docs, and product docs for `maintenance-worker`: it keeps dependencies of connected projects updated and fixed with Renovate, vuelta, and Claude routines. Design: `docs/product/architecture/maintenance-worker.md`.
 
-Code repos (`app/`, `landing/`, `nginx/`) are separate git repos and are ignored by the workspace repo. This workspace is local-only and is not deployed.
+The only code repo is `app/`, the private worker repo (`mw` CLI, registry, workflows). It is a separate git repo, ignored by the workspace repo. The workspace is not deployed. Its repo is public, so docs never name connected projects or show registry contents.
 
 ## Source Of Truth
 
 | Topic | File |
 |---|---|
+| Worker architecture | `docs/product/architecture/maintenance-worker.md` |
 | Workspace map and repo commands | `PROJECT_MAP.md` |
 | Task and docs rules | `docs/folder-rules.md` |
 | Verification contract | `docs/product/architecture/verification-contract.md` |
 | `/create-task`, `/start-task`, `/review-task`, `/complete-task` flow | `AGENTS.md` |
-| Production deploy / rollback | `docs/runbook-prod.md` |
-| Local development | `docs/runbook-local.md` |
+| Where the worker runs, secrets, connecting projects | `docs/runbook-prod.md` |
+| Local development and `mw` on the host | `docs/runbook-local.md` |
 | App context | `app/CLAUDE.md`, `app/AGENTS.md` |
-| Landing context | `landing/CLAUDE.md`, `landing/AGENTS.md` |
-| Nginx context | `nginx/CLAUDE.md`, `nginx/AGENTS.md` |
 | Completed tasks | `docs/done/short/` |
 
 ## Rules
 
-Docker-only for code work: tests, lint, dependency operations, and service commands run through Docker. Git runs locally.
+Docker-only for code work: tests, lint, dependency operations, and service commands run through Docker. Git and `mw` run on the host (bash, git, gh, jq).
 
 After Docker builds, clean only dangling layers when needed:
 
@@ -35,8 +34,6 @@ Always search code with an explicit repo path:
 
 ```text
 Grep("pattern", path: "app")
-Grep("pattern", path: "landing")
-Grep("pattern", path: "nginx")
 ```
 
 ## Local Permissions
@@ -47,11 +44,11 @@ Grep("pattern", path: "nginx")
 
 ## Security
 
-- Never hardcode or log secrets; secrets live only in untracked `.env`, new variables go to `.env.example` as placeholders.
-- Before deploy: run pre-deploy checks from `docs/runbook-prod.md` and review the outgoing diff for secrets and debug leftovers.
+- Never hardcode or log secrets; worker tokens live only in GitHub Actions secrets of `app/`, local ones in untracked `.env`; new variables go to `.env.example` as placeholders.
+- Before deploy (a push to `main` of `app/`): run pre-deploy checks from `docs/runbook-prod.md` and review the outgoing diff for secrets and debug leftovers.
 - On the server: inspect before modifying; do not touch firewall, sshd, TLS, or server `.env` unless the task explicitly asks.
 - Full policy: `AGENTS.md` → Security.
 
-## SSH
+## Runtime
 
-`ssh [your-server-alias]`. Deploy and rollback: `docs/runbook-prod.md`. Local setup: `docs/runbook-local.md`.
+No servers: the worker runs in GitHub Actions of `app/` and in Claude routines, and never touches production of connected projects. Operations: `docs/runbook-prod.md`. Local setup: `docs/runbook-local.md`.
