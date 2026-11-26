@@ -46,7 +46,13 @@ Suspected leak: revoke first (delete the PAT in GitHub settings, or **Revoke** i
 
 ## Connecting A Project
 
-1. Prepare the project in its own workspace: CI calls `scripts/verify.sh`; verify runs in Docker without secrets; the repo has `package-lock.json` or `uv.lock`.
+1. Prepare the project in its own workspace: PR CI calls `scripts/verify.sh`; verify runs in Docker without real secrets; the repo has a committed lockfile (`package-lock.json`, `uv.lock`, `bun.lock`, `bun.lockb`, or `go.sum`, including subdirectories). A dependency manifest alone is insufficient. Verify the lock actually matches the install/build commands.
+   - Web/API: smoke a built production image, check health and meaningful content/API behavior, including a failed request. A process being running or a constant health response alone is insufficient.
+   - Stateful: additionally prove backup restore and migrations against disposable synthetic data; define data-compatible rollback separately. Never use a production volume or secret in CI.
+   - For the single pilot, preserve manual merge and disable automerge for every update. Subsequent stateless rollout is SM-09b; stateful rollout is SM-09c. Neither is authorized by readiness.
+   - Inspect the workflow: the direct verify step must be required, run on PRs without paths/branch filters excluding relevant changes, and must not suppress failure with conditions, `continue-on-error`, shell fallbacks, or an unrelated checkout. `mw` requires a direct Docker command or a Bash command array starting with `docker compose`/`docker run` in verify; host-only npm and comment/echo mentions fail. Wrapped/indirect invocations need an explicit entrypoint in verify. This source check does not prove that every gate uses Docker or that real secrets are excluded. `mw` recognizes conventional unquoted `on` scalar/list/block triggers and direct inline/block `run` commands; it is not a YAML/shell interpreter and does not certify these semantics or Docker isolation.
+   - CI must be successful for the exact default-branch commit in that verify workflow. Missing, failed, cancelled, skipped, queued, or stale runs block connection; rerun and inspect CI rather than weakening a gate.
+   - First use a synthetic registry with fixtures. Then use `MW_REGISTRY=<private-empty-registry> app/bin/mw add <owner/repo> --name <name> --day <day> --dry-run`; this performs only REST reads and leaves labels/registry unchanged. Keep actual names and evidence in the private inventory, never these public docs.
 2. Run `app/bin/mw add <owner/repo>... --name <name> --day <mon…sun> [--context-repo <owner/repo>]`. If a repo is not ready, `mw` prints what is missing and changes nothing. Otherwise it creates labels, adds the project to `registry.json`, and opens an onboarding PR with `renovate.json`.
 3. Get the `registry.json` change onto `main` of `app/`: workflows read the registry from there. Merge the onboarding PR in the project repo.
 4. Create the project routine by hand on `claude.ai/code/routines` or with `/schedule`; there is no API for it:
@@ -58,6 +64,12 @@ Suspected leak: revoke first (delete the PAT in GitHub settings, or **Revoke** i
 6. Check that `app/bin/mw list` shows the project.
 
 Disconnecting: run `app/bin/mw remove <name>` and get the registry change onto `main`; delete the routine on `claude.ai/code/routines`; run `gh secret delete ROUTINE_TOKEN_<PROJECT>` in `app/`; remove `renovate.json` from the project repo through a PR.
+
+### Readiness Handoff
+
+Keep readiness evidence and inventory coverage outside this public workspace: inventory snapshot/date, one pilot, source commit and exact CI run, local Docker verify/smoke outcome, repo-local preparation task paths for every remaining in-scope application, and explicit exclusions/unknowns. No real registry entry, routine, secret, or schedule is created by readiness; activation belongs to SM-06d after its dependencies pass.
+
+Hand off CI image metadata (source SHA, immutable digest, platform, scan result) separately from the observed production digest and inventory collection time. A passing source check does not prove which image runs in production. SM-08a supplies scan evidence; SM-09 proves deployment/rollback and refreshes the production export; SM-06d performs the final comparison. Unknown/mismatched provenance blocks activation.
 
 ## Pre-Deploy Checks
 
