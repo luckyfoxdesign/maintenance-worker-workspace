@@ -22,9 +22,11 @@ Worker tokens live only in GitHub Actions secrets of `app/`: never in git, `.env
 
 | Secret | Used by | Token and access |
 |---|---|---|
-| `RENOVATE_TOKEN` | Renovate workflow | fine-grained PAT for all owner repos: write — Contents, Pull requests, Issues, Workflows; read — Checks, Commit statuses |
+| `RENOVATE_TOKEN` | Renovate workflow | fine-grained PAT for the worker and connected repos: write — Contents, Pull requests, Issues, Workflows, Commit statuses. For the pilot, select only the worker and pilot repositories. Checks is not a fine-grained PAT permission. |
 | `SECURITY_TOKEN` | vulnerability scan | fine-grained PAT: read — Contents; write — Issues |
 | `ROUTINE_TOKEN_<PROJECT>` | vulnerability scan, to fire the project routine | API token of one routine; it can only start that routine |
+
+The [Renovate fine-grained token instructions](https://docs.renovatebot.com/modules/platform/github/#running-using-a-fine-grained-token) list Commit statuses as read/write; Checks belongs to their separate GitHub App permission list. Security alerts are disabled by this worker's policy.
 
 ```bash
 cd app
@@ -49,12 +51,14 @@ Suspected leak: revoke first (delete the PAT in GitHub settings, or **Revoke** i
 1. Prepare the project in its own workspace: PR CI calls `scripts/verify.sh`; verify runs in Docker without real secrets; the repo has a committed lockfile (`package-lock.json`, `uv.lock`, `bun.lock`, `bun.lockb`, or `go.sum`, including subdirectories). A dependency manifest alone is insufficient. Verify the lock actually matches the install/build commands.
    - Web/API: smoke a built production image, check health and meaningful content/API behavior, including a failed request. A process being running or a constant health response alone is insufficient.
    - Stateful: additionally prove backup restore and migrations against disposable synthetic data; define data-compatible rollback separately. Never use a production volume or secret in CI.
-   - For the single pilot, preserve manual merge and disable automerge for every update. Subsequent stateless rollout is SM-09b; stateful rollout is SM-09c. Neither is authorized by readiness.
+   - During initial pilot acceptance, preserve manual merge and disable automerge for every update. Enabling stable patch/minor automerge afterwards requires explicit approval and verified configuration changes. Subsequent stateless rollout is SM-09b; stateful rollout is SM-09c. Neither is authorized by readiness.
    - Inspect the workflow: the direct verify step must be required, run on PRs without paths/branch filters excluding relevant changes, and must not suppress failure with conditions, `continue-on-error`, shell fallbacks, or an unrelated checkout. `mw` requires a direct Docker command or a Bash command array starting with `docker compose`/`docker run` in verify; host-only npm and comment/echo mentions fail. Wrapped/indirect invocations need an explicit entrypoint in verify. This source check does not prove that every gate uses Docker or that real secrets are excluded. `mw` recognizes conventional unquoted `on` scalar/list/block triggers and direct inline/block `run` commands; it is not a YAML/shell interpreter and does not certify these semantics or Docker isolation.
    - CI must be successful for the exact default-branch commit in that verify workflow. Missing, failed, cancelled, skipped, queued, or stale runs block connection; rerun and inspect CI rather than weakening a gate.
    - First use a synthetic registry with fixtures. Then use `MW_REGISTRY=<private-empty-registry> app/bin/mw add <owner/repo> --name <name> --day <day> --dry-run`; this performs only REST reads and leaves labels/registry unchanged. Keep actual names and evidence in the private inventory, never these public docs.
 2. Run `app/bin/mw add <owner/repo>... --name <name> --day <mon…sun> [--context-repo <owner/repo>]`. If a repo is not ready, `mw` prints what is missing and changes nothing. Otherwise it creates labels, adds the project to `registry.json`, and opens an onboarding PR with `renovate.json`.
 3. Get the `registry.json` change onto `main` of `app/`: workflows read the registry from there. Merge the onboarding PR in the project repo.
+   - Onboarding sets the project's weekday in `Europe/Madrid`, including lockfile maintenance, and disables automerge with a final package rule. After an explicit approval, removing that repository rule opts the project into the shared stable patch/minor automerge policy. The initial global pilot override was removed after live manual-merge acceptance; security-PR exclusions remain forced globally.
+   - Existing Renovate configs block connection before any writes; migrate them explicitly rather than overwriting them. A failed onboarding leaves the registry unchanged but may leave labels/branches/PRs. Retry reuses only a matching onboarding branch whose diff adds just `renovate.json`; inspect other partial branches manually.
 4. Create the project routine by hand on `claude.ai/code/routines` or with `/schedule`; there is no API for it:
    - repositories: the project repos, the worker repo, and the project's workspace repo if it has one;
    - schedule: weekly on the project's day; prompt and environment: from the `app/` docs;
@@ -81,6 +85,10 @@ git -C app log -p origin/main..HEAD    # review for secrets, debug leftovers, we
 ```
 
 For changes to the Renovate config or workflows, run the workflow manually in dry-run mode first.
+
+The workflow uses `RENOVATE_TOKEN` (never `GITHUB_TOKEN`) for cross-repository access. On its first installation, the workflow must exist on the default branch for `workflow_dispatch`; do not enable a populated registry until pilot readiness and the required dry-run pass. The shared preset must also be available on the worker default branch before a project can resolve it.
+
+In the Actions UI choose **Renovate → Run workflow**, keep **dry-run** enabled, and optionally select one `owner/repo` already present in the registry. Empty selection processes the registry; an unknown repo fails before Renovate starts. A scheduled run is live, while a manual run defaults to the full no-write preview. PR creation follows the project's weekly window; use its configured day for acceptance. New onboarding retains manual merge until explicitly approved. Opted-in projects use Renovate-managed PR automerge for green stable patch/minor updates on a subsequent run; major and 0.x updates remain manual, and failing CI blocks merging. GitHub platform automerge remains disabled.
 
 ## Rollback
 
