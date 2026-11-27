@@ -39,7 +39,40 @@ of the approved temporary worker branch is its ancestor. Delete only that branch
 without force, then confirm `git ls-remote --heads` for its exact ref exits 0 with
 empty stdout. Keep private project names and session/Issue/PR links in private
 evidence, outside these public workspace docs. Record the unchanged schedule and
-triggers. The next development task is SM-06c; this transition does not activate SM-06d.
+triggers. This manual transition alone does not activate scheduled maintenance.
+
+## Regular Vulnerability Maintenance
+
+The published worker exposes `security-sync`, `security-setup` and `security-fix`.
+The daily `security-scan.yml` schedule runs only when the worker Actions variable
+`SECURITY_SCAN_ENABLED` is `true`; manual dispatch defaults to dry-run. Enable
+only the explicitly approved registry projects. A passing clean scan proves
+scanner access and execution, not the full finding/fix lifecycle; record real
+finding acceptance separately when a suitable project is available.
+
+The accepted Linux/amd64 Vuelta binary is mirrored in the private worker release
+`scanner-vuelta-39569c4`. Consumers verify SHA256
+`3c3722b618d11db9f81c33838c65c4b3f1a59350b7c16251736558b439c0bb0a`
+before execution and do not fall back to latest. This permanent mirror removes
+the upstream CI artifact retention dependency. Routine download uses its existing
+worker repository access; workflow download uses its job token with Contents read.
+
+Save the current `app/ROUTINE.md` prompt in the cloud routine before enabling its
+weekly schedule: include `llm-fix` security Issues and exclude pull requests and
+`no-fix`. The skill runs Vuelta first for package vulnerabilities; guard requires
+a complete rescan showing the requested finding absent. Scanner failure and
+image/deployment remediation are handed to a human. Source verification does not
+prove a running digest was fixed. Cloud settings require the owner when no
+connected document session is available; changing a repository file alone does
+not update the saved routine.
+
+Scanner scratch directories are removed on exit/error/termination without
+following symlinks. Workflow downloads/config/reports are removed by an always
+step after report upload. Private report artifacts expire after seven days.
+Merged PR branches are removed by the repositories' `delete_branch_on_merge`
+setting. Preserve branches supporting open PRs, failed work, and reusable scanner
+image/DB caches. Local operational evidence belongs outside public docs; never
+delete unrelated workspace changes or production volumes during cleanup.
 
 ## Secrets
 
