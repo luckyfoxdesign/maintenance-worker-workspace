@@ -2,6 +2,7 @@
 # Done index
 
 ## app
+- 2026-11-27 · [SM-05 — Self-hosted Renovate и общий preset](short/03-10-26-app-03-self-hosted-renovate.md)
 - 2026-11-26 · [SM-07 — Готовность проектов к подключению](short/24-11-26-app-server-maintenance-project-readiness.md)
 - 2026-10-03 · [Репо worker'а, registry и `mw add/list/remove`](short/03-10-26-app-02-worker-repo-and-registry.md)
 
