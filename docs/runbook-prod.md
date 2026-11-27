@@ -16,6 +16,31 @@ Operational reference for `maintenance-worker`. The worker has no servers and is
 - A routine works through the claude.ai GitHub connection, so its commits and PRs carry the owner's GitHub user. Routines get none of the secrets below; do not add them to routine environments.
 - GitHub Free: private repos have no branch protection and get 2000 Actions minutes a month. Routine runs draw down the Claude subscription (`claude.ai/settings/usage`).
 
+## Manual Routine Transition To Main
+
+For an existing routine moving from acceptance configuration to the ordinary process,
+save the normal prompt from `app/ROUTINE.md` in the routine's settings. Remove fixed
+worker commits, temporary worker branch selection and old Issue/PR restrictions. Keep
+the existing repositories, Setup script and `MW_BASE_IMAGES`. Preserve the current
+trigger state and leave the disabled schedule off; schedule/API activation belongs
+to SM-06d, separately from this manual transition.
+
+Use **Run now** on that saved routine to create one new session. Its preflight must
+preserve a dirty checkout by stopping, otherwise fetch and detach at `origin/main`,
+confirm the worker SHA, commands and skill, and run the existing bootstrap with TLS
+enabled. Record the session link, worker SHA, bootstrap exit code and ordinary queue
+outcome. An empty eligible queue is valid; an infrastructure failure or CI pending
+after the existing 15-minute limit does not prove a successful transition. The local
+`bash app/scripts/verify.sh` gate does not prove saved cloud configuration, VM
+bootstrap, queue processing or schedule/trigger state.
+
+Only after that successful run, refresh worker main and verify that the recorded tip
+of the approved temporary worker branch is its ancestor. Delete only that branch
+without force, then confirm `git ls-remote --heads` for its exact ref exits 0 with
+empty stdout. Keep private project names and session/Issue/PR links in private
+evidence, outside these public workspace docs. Record the unchanged schedule and
+triggers. The next development task is SM-06c; this transition does not activate SM-06d.
+
 ## Secrets
 
 Worker tokens live only in GitHub Actions secrets of `app/`: never in git, `.env`, logs, or Issue bodies.
