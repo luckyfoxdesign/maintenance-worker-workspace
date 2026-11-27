@@ -5,6 +5,7 @@
 - 2026-11-27 · [SM-05 — Self-hosted Renovate и общий preset](short/03-10-26-app-03-self-hosted-renovate.md)
 - 2026-11-27 · [SM-06a — Красные Renovate-PR → Issues, жизненный цикл и `mw status`](short/03-10-26-app-05-renovate-failures-to-issues.md)
 - 2026-11-27 · [SM-06b — Починка в Claude routine: skill и `mw claim/guard/publish`](short/03-10-26-app-06-routine-fix-flow.md)
+- 2026-11-27 · [SM-06e — Docker и сертификат прокси в окружении routine](short/27-11-26-app-routine-docker-proxy-ca.md)
 - 2026-11-26 · [SM-07 — Готовность проектов к подключению](short/24-11-26-app-server-maintenance-project-readiness.md)
 - 2026-10-03 · [Репо worker'а, registry и `mw add/list/remove`](short/03-10-26-app-02-worker-repo-and-registry.md)
 
