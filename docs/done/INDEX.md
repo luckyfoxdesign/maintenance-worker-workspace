@@ -3,6 +3,7 @@
 
 ## app
 - 2026-11-28 · [SM-06c — Ежедневный скан уязвимостей через vuelta](short/03-10-26-app-07-vulnerability-scan.md)
+- 2026-11-28 · [Общие образы сканеров и кэш для всех подключённых проектов](short/27-11-26-app-server-maintenance-shared-scanner-cache.md)
 - 2026-11-27 · [SM-05 — Self-hosted Renovate и общий preset](short/03-10-26-app-03-self-hosted-renovate.md)
 - 2026-11-27 · [SM-06a — Красные Renovate-PR → Issues, жизненный цикл и `mw status`](short/03-10-26-app-05-renovate-failures-to-issues.md)
 - 2026-11-27 · [SM-06b — Починка в Claude routine: skill и `mw claim/guard/publish`](short/03-10-26-app-06-routine-fix-flow.md)
