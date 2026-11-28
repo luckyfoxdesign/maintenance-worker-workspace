@@ -51,8 +51,8 @@ scanner access and execution, not the full finding/fix lifecycle; record real
 finding acceptance separately when a suitable project is available.
 
 The accepted Linux/amd64 Vuelta binary is mirrored in the private worker release
-`scanner-vuelta-39569c4`. Consumers verify SHA256
-`3c3722b618d11db9f81c33838c65c4b3f1a59350b7c16251736558b439c0bb0a`
+`scanner-vuelta-36ef129`. Consumers verify SHA256
+`90eac47fc172d1890cd29734594320d478018bfd4ae0a9ebb4ad6d360638a2e7`
 before execution and do not fall back to latest. This permanent mirror removes
 the upstream CI artifact retention dependency. Routine download uses its existing
 worker repository access; workflow download uses its job token with Contents read.
