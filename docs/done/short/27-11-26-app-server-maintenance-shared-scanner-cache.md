@@ -32,7 +32,7 @@ source:
 - Принят Vuelta `36ef129` из постоянного worker release с SHA256 pin;
   штатный DB cache повторно используется внутри runner без экспорта volumes.
 - Раздельные reports и bounded metrics сохранены; task branch слита в локальный
-  main (`89b32de`) и удалена. Remote main не публиковался.
+  main (`89b32de`) и удалена. Main опубликован после отдельного разрешения владельца.
 
 ## Verification Evidence
 
@@ -41,6 +41,8 @@ source:
 - Live dry-runs `46180376567` / `46180547712`: два реальных проекта, cold image
   pull=1 → warm restore/pull=0, build=0. В каждом DB miss/1 → hit/0,
   общий key `7c4e69419e62304a` и UpdatedAt `2026-11-28T19:00:28.355904588Z`.
+- После публикации main dry-run `46181815047` — success на `89b32de`;
+  scanner установлен, scan clean, trusted main cache сохранён.
 - Один review: `NO_BLOCKING_FINDINGS`, без повторного прохода при закрытии;
   бюджет пяти production-файлов соблюдён, onboarding dirty work сохранена.
 - DB observations считают acquisition-command attempts; HTTP bytes/requests

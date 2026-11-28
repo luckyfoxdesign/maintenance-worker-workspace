@@ -417,8 +417,8 @@ Full CI logs and secret-shaped files were not read.
 
 `bash scripts/task-branch.sh finish app server-maintenance-shared-scanner-cache`
 — exit 0, local merge `89b32de`, task branch deleted; app worktree clean.
-The merge tree matches the reviewed implementation. Remote main publication is
-not part of this closure. Onboarding worktree and its five pre-existing dirty
+The merge tree matches the reviewed implementation. At closure, remote main publication was deferred; the owner subsequently
+authorized it explicitly, as recorded below. Onboarding worktree and its five pre-existing dirty
 paths remain intact; the four unrelated file SHA256 values still match.
 
 Workspace release-pin documentation is commit `4eb1418`; only this task's done
@@ -426,3 +426,29 @@ records and generated done index are staged in the final completion commit.
 
 
 [Short summary](../short/27-11-26-app-server-maintenance-shared-scanner-cache.md)
+
+## Publication — 2026-11-28
+
+- Owner explicitly requested publication after task closure. Pre-deploy
+  `bash app/scripts/verify.sh` passed again: ShellCheck, 113 Bats, strict config
+  validators and 9 policy tests. Outgoing `origin/main..HEAD` diff inspected for
+  secret/debug leftovers and weakened guards; diff check passed. No code changes
+  or second task review were made.
+- Pushed `app/main` from `c51960f` to `89b32de06ae585ec90467aa06ee4068db7813c65`;
+  GitHub main SHA verified. Routine settings, registry and existing onboarding
+  worktree changes were preserved. `SECURITY_SCAN_ENABLED` was already true
+  and was not changed; subsequent daily runs use the published implementation.
+- Post-publication main dry-run `46181815047` — **success**, exact SHA `89b32de`.
+  The existing registered pilot reported clean with preflight/vulnerability
+  succeeded; routine notification skipped. This main run covers the current
+  registry; the two-project evidence remains in the branch runs above.
+- Accepted binary installation/checksum, scanner preparation, trusted cache save
+  and scratch cleanup succeeded. Main's initially cold image preparation used
+  one pull, zero builds; cache entry `11250882940` now exists under
+  `refs/heads/main`, 60,919,997 compressed bytes. DB was acquired once, key
+  `7c4e69419e62304a`, UpdatedAt `2026-11-28T19:00:28.355904588Z`.
+  The main JSON artifact is `15277614528`; curated publication evidence and
+  reports are retained alongside the earlier private acceptance evidence.
+- This verifies published worker/scanner execution; no new cloud routine session
+  was started by this dry-run. Existing routine schedules and triggers were not
+  changed.
