@@ -50,6 +50,24 @@ only the explicitly approved registry projects. A passing clean scan proves
 scanner access and execution, not the full finding/fix lifecycle; record real
 finding acceptance separately when a suitable project is available.
 
+For repos with Docker at root and a nested npm application, declare separate
+`scan_targets` in the private worker registry; see `app/SECURITY-SCAN.md` for the
+synthetic schema example. A Docker-only report proves no package coverage.
+Use stable IDs and tracked npm manifest/lock inputs. Fix/guard resolve the same
+trusted target; Git and full verify remain at repo root. Identity/path/stack/
+manager drift blocks repair until an explicit migration decision.
+The tracked manifest/lock must also be unignored. A lock matching `.gitignore`
+is rejected when reconstructing a source checkout; resolve that source policy
+under connected-app scope, without forcing ignored inputs through the worker.
+
+Before publishing these targets, require exact-HEAD native synthetic CI evidence
+from `bash app/test/security-targets-acceptance.sh --check-fixture-ci`, then run
+`bash app/test/security-targets-acceptance.sh --workflow-dry-run` on the published
+task branch. It dispatches only the existing dry-run workflow and checks Docker
+and npm coverage, shared scanner/cache identity, npm DB reuse, and no routine
+request. Failed/pending/unknown evidence blocks rollout. Preserve private JSON
+evidence outside public docs; never accept stubs or another SHA as native proof.
+
 The accepted Linux/amd64 Vuelta binary is mirrored in the private worker release
 `scanner-vuelta-36ef129`. Consumers verify SHA256
 `90eac47fc172d1890cd29734594320d478018bfd4ae0a9ebb4ad6d360638a2e7`

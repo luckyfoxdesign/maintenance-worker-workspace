@@ -1,0 +1,199 @@
+---
+type: architecture
+status: draft
+created: 2026-10-03
+area:
+  - dependencies
+  - renovate
+  - vulnerabilities
+  - automation
+related_docs:
+  - docs/product/architecture/verification-contract.md
+  - docs/ideas/deploy-immutable-images.md
+---
+
+# Maintenance Worker
+
+## Цель
+
+Зависимости подключённых проектов обновляются и чинятся с минимумом ручной работы:
+
+- Renovate открывает PR с обновлениями, CI их проверяет;
+- то, что сломалось, чинит Claude в фоновой routine и открывает fix-PR;
+- уязвимости находит vuelta, чинятся они тем же путём;
+- человек мержит fix-PR и major-обновления и разбирает то, с чем агент не справился.
+
+Состояние ведётся в GitHub Issues: видно, в каком проекте что упало, и любую задачу можно продолжить локально с LLM.
+
+## Сценарии
+
+1. Плановое обновление прошло CI: patch и minor стабильных версий мержатся сами, major ждёт человека.
+2. Плановое обновление сломало CI: Issue → routine чинит → fix-PR «bump + fix» → ручной merge.
+3. Найдена уязвимость: Issue → для high/critical с исправлением routine запускается сразу, остальные ждут недельного прогона → fix-PR.
+4. Агент не справился: Issue получает `needs-human`, черновую ветку и ссылку на сессию; работа продолжается в браузере или локально через `claude --teleport`.
+5. Обзор: `mw status` показывает, что где упало и что ждёт человека.
+6. Подключение проекта: `mw add` проверяет готовность, создаёт лейблы и открывает onboarding-PR Renovate.
+
+## Компоненты
+
+| Компонент | Где работает | Что делает |
+|---|---|---|
+| Registry и CLI `mw` | приватный репо worker'а (`app/`) | список проектов, подключение, обзор, детерминированные шаги починки |
+| Renovate (self-hosted) | GitHub Actions репо worker'а, ежедневно | PR с обновлениями в недельное окно проекта, merge зелёных |
+| CI проекта | каждый подключённый репо | `scripts/verify.sh` на каждом PR |
+| Скан уязвимостей | GitHub Actions репо worker'а, ежедневно | vuelta → Issues → запуск routine для срочных |
+| Routine проекта | Claude cloud: раз в неделю в день проекта и по API | обход красных PR → Issues → починка → fix-PR |
+| GitHub Issues | подключённые репо | состояние каждой задачи и аудит |
+
+## Поток
+
+```text
+Renovate PR ──CI──┬─ зелёный: patch/minor stable → automerge; major → ждёт человека
+                  └─ красный ──┐
+vuelta (ежедневно) ─ находка ──┤
+                               ▼
+                   Issue (llm-fix) в репо проекта
+                               │  routine: раз в неделю; срочные — сразу через API
+                               ▼
+               mw claim → bump (скрипт / vuelta fix) → verify
+                               │ красный
+                               ▼
+                    Claude правит код → mw guard
+                    ┌──────────┴──────────┐
+                 зелёный               не вышло
+                    ▼                     ▼
+         fix-PR «bump + fix»     черновая ветка, needs-human,
+         Fixes #N → CI → merge   ссылка на сессию → человек
+```
+
+## Решения
+
+1. **Задачи — GitHub Issues** в репо проекта, лейблы как состояние. Своих БД и UI нет.
+2. **Фикс — отдельный PR «bump + fix»** от ветки Renovate в default branch. Renovate закрывает свой PR, когда обновление уже в default branch.
+3. **LLM-PR мержатся вручную** — на старте. Automerge LLM-кода пересматривается после пилота.
+4. **Major тоже идут через LLM**, merge ручной.
+5. **Агент — Claude cloud routine**, одна на проект: свой день недели, свои репо, API-триггер для срочных. Каждый прогон — чистая VM с Docker, вне машины разработчика. Детерминированные шаги — скрипты `mw`; Claude только правит код.
+6. **Обнаружение — центральный обход**: routine первым шагом запускает `mw scan` по своим репо. В проектах нет своей логики заведения Issues.
+7. **Renovate — self-hosted** в GitHub Actions приватного репо worker'а, только по репо из registry. Новые PR — в недельное окно проекта, merge зелёных — на любом ежедневном прогоне: на приватных репо GitHub Free нет защиты веток, поэтому Renovate мержит сам.
+8. **Уязвимости — vuelta**, единственный источник: пакеты и ОС-пакеты образов. Security-PR Renovate выключены. Внутри routine исправление сначала делает `vuelta fix`, Claude подключается, только если verify красный. Доработка vuelta — задача `03-10-26-app-vulnerability-focus` в её workspace.
+9. **Python — `uv.lock`**: все зависимости, включая транзитивные, закреплены и меняются только через PR.
+10. **Ритм**: каждый проект раз в неделю в свой день; уязвимости — ежедневно, high/critical с исправлением — сразу.
+11. **Код worker'а — приватный репо `app/`** в этом публичном workspace. В docs нет имён приватных проектов; список проектов — только в registry.
+12. **Готовность проекта — условие подключения**: CI вызывает `scripts/verify.sh`, verify работает в Docker и без секретов (фиктивный env, как в CI), есть lockfile. Для web/API-проектов в verify желательны smoke-проверки (например, `GET /` → 200).
+
+## Политика Renovate
+
+- patch и minor для версий ≥ 1.0 — automerge при зелёном CI; minor в 0.x — как major.
+- major — отдельные PR без automerge.
+- non-major — одним PR на репо за неделю: меньше прогонов CI.
+- `minimumReleaseAge: 3 days`.
+- major stateful-образов (postgres, mysql, mariadb, mongo, redis, valkey) — без automerge и без LLM, только ручное решение.
+- rebase только при конфликте; lock file maintenance — в окно проекта.
+- Обновляются npm, `pyproject.toml` с `uv.lock`, Dockerfile, Compose, GitHub Actions.
+- Dependency Dashboard включён; security-PR (`vulnerabilityAlerts`) выключены.
+
+## Жизненный цикл Issue
+
+Лейблы типа: `dependency-update`, `security`. Служебный: `auto-generated`.
+
+| Состояние | Лейбл | Кто ставит |
+|---|---|---|
+| в очереди | `llm-fix` | `mw scan`, скан уязвимостей |
+| в работе | `llm-in-progress` и комментарий с сессией и временем | `mw claim` |
+| ждёт merge | `fix-proposed` | `mw publish` |
+| нужен человек | `needs-human` | `mw publish`, `mw scan` |
+| нет исправления | `no-fix` | скан уязвимостей |
+
+Переходы:
+
+- fix-PR смёржен → Issue закрывается через `Fixes #N`;
+- Renovate-PR позеленел, смёржен или закрыт, а fix-PR нет → `mw scan` закрывает Issue как неактуальную;
+- уязвимость больше не находится → Issue закрывается;
+- `llm-in-progress` дольше 6 часов → снова `llm-fix`, счётчик попыток +1; после 2 попыток → `needs-human`;
+- сбой инфраструктуры (лимит подписки, Docker, сеть) → обратно в `llm-fix`, тот же счётчик;
+- fix-PR закрыт без merge или красный в CI → `needs-human`.
+
+Дубли исключает скрытый ключ в теле Issue: для Renovate — репо и ветка `renovate/…` (не номер PR: Renovate может пересоздать PR), для уязвимостей — репо, scope, id и пакет или образ.
+
+Для Docker в корне и npm во вложенной папке worker registry допускает явные
+`scan_targets`: стабильный ID, относительный path и ожидаемый stack/manager.
+Отсутствующая настройка сохраняет прежний неявный root. Один checkout и общий
+scanner/config/DB обслуживают последовательные цели; отчёт и package scope
+изолированы по target ID. Docker-only отчёт не разрешает закрытие package Issues.
+Root keys, номера Issues, attempts и lease сохраняются. Закрытие требует полного
+повторного скана той же цели с подтверждёнными входами.
+
+Новые source Issues содержат target identity, но исполнение берёт путь только
+из registry. Symlink/unsafe/missing targets и drift блокируют fix/guard.
+Git и полный verify остаются от корня репо; перед PR обязателен полный rescan
+выбранной package-цели с отсутствующим ID/alias и package. Image remediation
+передаётся владельцу. Приёмка — реальная native scan/fix/rescan fixture и
+dry-run подключённого проекта без Issue writes и routine trigger.
+
+## Проверки перед fix-PR
+
+Агент не решает, что задача выполнена. Перед PR `mw guard` сам проверяет:
+
+- `scripts/verify.sh` проекта зелёный;
+- целевая версия зависимости не откатилась;
+- не тронуты `.github/workflows/`, `renovate.json`, `scripts/verify.sh`; тесты не удалены и не отключены;
+- дифф не больше 15 файлов, не считая lock-файлов; больше — `needs-human` с черновой веткой.
+
+Окончательно решают CI на fix-PR и ручной merge.
+
+## Подключение проекта
+
+`mw add` проверяет готовность и печатает, чего не хватает: CI вызывает `scripts/verify.sh`, есть lockfile, известна default branch. Затем создаёт лейблы, записывает проект в registry и открывает onboarding-PR с `renovate.json`.
+
+Вручную остаётся одно — создать routine проекта (claude.ai или `/schedule`): день недели, репо проекта, репо worker'а и, если есть, workspace-репо проекта для контекста агента. API-токен routine сохраняется секретом в репо worker'а. Программного API для создания routines нет.
+
+## Ручной режим
+
+- `mw status` — сводка по всем проектам: Issues по состояниям, красные Renovate-PR, открытые fix-PR.
+- Issue `needs-human` содержит причину, черновую ветку и ссылку на сессию. Сессию можно продолжить в браузере или забрать в терминал: `claude --teleport <id>` в чистом checkout репо, удобнее в отдельном worktree.
+
+## Известные риски
+
+- **main не защищён.** На приватных репо GitHub Free нет правил веток, а routine пушит от имени владельца без подтверждений. По ошибке или через prompt injection агент может запушить прямо в main. Принято для пилота; перед подключением остальных проектов — пересмотр (GitHub Pro и отдельный machine-аккаунт для routine).
+- **Недоверенный ввод**: release notes в PR, логи CI, код пакетов. Смягчение: агент без секретов, `mw guard`, ручной merge, `minimumReleaseAge`.
+- **Routines и API-триггер — research preview**: поведение и лимиты могут меняться.
+- **Расход ресурсов**: прогоны routine тратят лимит подписки; Renovate, скан и CI — минуты Actions (на Free 2000 в месяц на приватные репо).
+- **Ограничения облака**: GraphQL через прокси урезан, поэтому скрипты используют только REST (`gh api`); routine видит только подключённые к ней репо.
+
+## Крайние случаи
+
+| Ситуация | Обработка |
+|---|---|
+| Flaky-тест | один перезапуск упавших jobs до заведения Issue |
+| Default branch уже красная | одна Issue «default branch сломана» на репо вместо Issue на каждый PR |
+| Renovate обновил или пересоздал PR, вышла новая версия | ключ — ветка Renovate, Issue обновляется |
+| Group-PR с несколькими пакетами | в Issue перечислены все пакеты; виновника ищет агент |
+| Агент ничего не изменил, verify зелёный | перезапуск CI Renovate-PR; снова красный — `needs-human` |
+| Агент откатил версию, тронул CI, тесты или `renovate.json` | `mw guard` не пускает в PR → `needs-human` |
+| Конфликт в lockfile у fix-PR | `needs-human`, на старте без авто-rebase |
+| Одна поломка в нескольких репо | на старте отдельные Issues; позже — подсказка из уже смёрженного фикса |
+| Verify требует секретов | verify без секретов — условие подключения |
+
+## Расширяемость
+
+Поток «обнаружение → Issue → routine → проверки → PR → CI» не привязан к Renovate, языку, пакетному менеджеру и проекту. Позже в него можно подать другие источники: падения scheduled jobs, ошибки сборки образов, ошибки прода.
+
+## Не входит
+
+- деплой и доступ к серверам: система никогда не обновляет прод напрямую (идея — `docs/ideas/deploy-immutable-images.md`);
+- собственные UI, БД, scheduler и Kubernetes;
+- несколько LLM на одной задаче;
+- automerge LLM-PR.
+
+## Порядок внедрения
+
+1. Workspace под проект.
+2. Репо worker'а, registry и `mw add/list/remove`.
+3. Self-hosted Renovate и общий preset.
+4. Подготовка пилотных проектов — задачи в их workspace'ах: CI вызывает `verify.sh`, verify без секретов, `uv.lock`.
+5. Красные Renovate-PR → Issues, жизненный цикл, `mw status`.
+6. Починка в routine: skill и `mw claim/guard/publish`.
+7. Ежедневный скан уязвимостей — после фаз 1–2 задачи vuelta.
+8. Пилот на 2–3 проектах; пересмотр рисков и automerge LLM-PR.
+
+Задачи для пунктов 1–3 и 5–7 лежат в `docs/backlog/todo/`, номер пункта стоит в имени файла задачи; пункт 4 — в workspace'ах проектов.
