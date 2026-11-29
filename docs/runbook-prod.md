@@ -199,6 +199,45 @@ In the Actions UI choose **Renovate → Run workflow**, keep **dry-run** enabled
 
 ## Security PR Automerge
 
+Optional project `security_automerge` maps registered repos to `verified`,
+`dependencies-only` or `manual`, for example `{"acme/web":"dependencies-only"}`.
+Absent entries preserve `verified`: all existing security eligibility and CI gates
+still apply, including configured required workflows. `manual` blocks every
+automatic security merge. Changing a live repo mode requires an explicit owner
+choice; introducing this configuration alone does not change existing modes.
+
+`dependencies-only` classifies exact base/head trees, every compare commit page
+and the complete changed-file list without checkout, install or code execution.
+Only modifications to existing regular `package.json`/`package-lock.json` in the
+trusted npm target qualify. Other files, added/deleted/renamed files, symlinks,
+Docker targets, workspaces, alternate managers and shrinkwrap require manual
+review. It supports lockfile v3 and stable exact, caret or tilde three-part
+versions (up to six digits per part), retaining the range operator. Only existing
+direct dependencies/devDependencies/optionalDependencies may change version:
+same-major upgrades, with only patch upgrades in 0.x. Manifest metadata, scripts,
+hooks, package additions/removals and other version protocols/ranges are refused.
+The lock root must match the manifest; direct locked versions must satisfy it and
+obey the same upgrade bounds. Registry tarballs must use canonical npmjs URLs
+and integrity metadata; links and same-version integrity/source replacement are
+refused. Transitive version changes are not treated as direct major upgrades.
+Project verify remains responsible for installation and full dependency-graph
+semantics. Unsupported formats and uncertain classification never authorize merge.
+
+Dry-run emits `mode` and stable `reason` codes. Policy success reasons are
+`policy_verified` and `policy_dependencies_only`; refusals include `policy_manual`,
+`policy_unsupported_target`, `policy_diff_unclassified`, `policy_npm_unclassified`,
+`policy_read_error`, `policy_changed` and `policy_target_changed`. Mode/target are
+re-read around classification and immediately before the SHA-guarded write.
+Full trees detect compare file truncation: GitHub returns changed files only on
+the first page, up to 300 ([REST compare documentation](https://docs.github.com/en/rest/commits/commits#compare-two-commits)).
+Lock formats and root package entries follow [npm documentation](https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/).
+
+After owner selection, edit only that repo entry, run `app/bin/mw list` and
+`app/bin/mw security-automerge --dry-run`, then publish through the normal worker
+procedure. To restore the previous eligibility, remove that entry or explicitly
+set `verified`; `manual` pauses this repo without changing scan/fix routines.
+These modes do not alter Renovate policy or certify business correctness or deploy.
+
 `security-automerge.yml` runs every 30 minutes when the worker Actions variable
 `SECURITY_AUTOMERGE_ENABLED` is `true`, against the validated registry,
 using the existing `RENOVATE_TOKEN` (Contents/Pull requests write, Issues and
