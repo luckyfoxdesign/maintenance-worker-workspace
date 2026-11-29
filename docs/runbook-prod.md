@@ -2,6 +2,36 @@
 
 Operational reference for `maintenance-worker`. The worker has no servers and is never deployed to one: it runs in GitHub Actions of the worker repo `app/` and in Claude routines, and never touches production of connected projects. Design: `docs/product/architecture/maintenance-worker.md`.
 
+Required security verification is an optional project `security_verification` map
+from registered repo to a nonempty unique list of trusted workflow paths, for
+example `{"acme/web":[".github/workflows/verify.yml"]}`. Configure one reviewed
+pilot after `mw security-verification acme/web <pr-number>` and
+`mw security-automerge --dry-run` succeed with API-confirmed access. Publishing
+the worker registry follows the normal release procedure. Unconfigured repos
+retain legacy CI checks. No merge/risk mode is enabled by this setting.
+
+Configured workflows must be active, present on the default branch and unchanged
+at PR HEAD, as must `scripts/verify.sh`. Supported definitions use one direct
+`- run: bash scripts/verify.sh` step, with its default GitHub step name, without
+conditional execution, custom shell/working directory or failure suppression.
+They use one checkout action, with no ref, repository or path override or extra actions.
+Other layouts fail closed and need an explicit migration. All required workflows
+need a current-head same-repo PR run with successful latest attempt/jobs and an
+executed verify step. Runs/jobs paginate fully; reruns and unknown results block
+merging. `mw security-verification <repo>` checks default-head push evidence;
+adding a PR number checks its exact head without writes. This acceptance command
+tests the required-workflow gate; automerge also enforces its existing eligibility,
+publication, CI and fresh-base gates.
+
+Keep coverage evidence in private `app/ops/maintenance/security-readiness.json`.
+Run `bash app/scripts/check-security-readiness.sh app/ops/maintenance/security-readiness.json`
+to validate registry coverage, positive/negative evidence and owned gaps. This is
+a structural gate; native CI and source inspection support scenario claims.
+Refresh exact SHA/CI evidence when auditing a new source revision. Green verify
+does not prove untested behavior, merge-to-deploy delivery or rollback. Missing
+coverage stays with existing application tasks; deployment evidence stays with
+SM-09. Never copy private repo names, source lists or evidence URLs to public docs.
+
 ## Where It Runs
 
 | Component | Runs in | Starts |
