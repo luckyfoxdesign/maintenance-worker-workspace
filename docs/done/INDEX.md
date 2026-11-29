@@ -3,6 +3,7 @@
 
 ## app
 - 2026-11-29 · [Явные директории security scan: registry → Issue → fix → guard](short/28-11-26-app-explicit-security-scan-targets.md)
+- 2026-11-29 · [Уведомлять в GitHub о неудачных исправлениях и сбоях обслуживания](short/29-11-26-app-maintenance-github-notifications.md)
 - 2026-11-28 · [SM-06c — Ежедневный скан уязвимостей через vuelta](short/03-10-26-app-07-vulnerability-scan.md)
 - 2026-11-28 · [Общие образы сканеров и кэш для всех подключённых проектов](short/27-11-26-app-server-maintenance-shared-scanner-cache.md)
 - 2026-11-27 · [SM-05 — Self-hosted Renovate и общий preset](short/03-10-26-app-03-self-hosted-renovate.md)
