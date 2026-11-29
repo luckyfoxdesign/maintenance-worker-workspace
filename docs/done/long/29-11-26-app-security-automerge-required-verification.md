@@ -172,4 +172,11 @@ workflow metadata и successful dry-run; временно недоступный
 - Final production/test manifest `/tmp/mw-required-verification-completion-snapshot.sha256` has SHA256 `7fec44ecfe3fbee43373eccfa8fd72e067df8c64c487f13e0d83676b0177cae6`; all ten paths match after local merge. Full workspace strict gate passed both before and after finalization; final log `/tmp/mw-required-verification-completion-workspace-final.log` confirms context budget, canonical flows, docs frontmatter and task contracts. Long/short records and done index created; WIP original deleted.
 - `app` implementation commit `dd3f7e2`, local main merge `0fb6cd2`; task branch deleted by `task-branch.sh finish`. Workspace runbook commit `bdeabe7`. Staged-path guards and whitespace checks passed; private evidence remains in app, unrelated workspace changes remain unstaged. No push or production operation performed.
 
+## Publication Acceptance — 2026-11-29
+
+- Separately authorized publication completed after fresh pre-deploy verification: ShellCheck, 185 Bats and 12 Renovate policy checks passed; readiness checker/local automerge dry-run passed; outgoing commit diff inspected for secrets/debug leftovers and weakened guards. Ordinary push published `0fb6cd2da71e9580fe8da72ab0531c17c7a7c9d6` to worker main, independently confirmed through REST.
+- Native Security automerge workflow-dispatch run `46261427826`, attempt 1, completed/success at that exact worker SHA. Explicit dispatch input `dry-run=true` selected only the accepted pilot. Its checkout and merge-preview steps completed successfully. Existing automation activation state was preserved; no production operation or live merge was requested.
+- Native preview success does not prove a real security merge or independently exercise the required-workflow API gate with the Actions credential when no eligible security candidate exists. The earlier exact-head PR acceptance and synthetic refusal coverage remain the evidence for that gate. Coverage and deploy/rollback gaps remain owned by their existing tasks.
+- Private publication metadata, dispatch inputs and job/step results: `/Users/maksimsovenkov/.local/share/maintenance-worker/releases/2026-11-29-required-verification.json`. No token values or CI logs were read.
+
 [Short summary](../short/29-11-26-app-security-automerge-required-verification.md)
