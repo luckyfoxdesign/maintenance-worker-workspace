@@ -226,3 +226,77 @@ Then switch the project routines off on `claude.ai/code/routines`. Resume with `
 - `gh run list --status failure --limit 10` in `app/`: failed workflow runs.
 - Routine runs are listed on the routine page. A green run only means the session had no infrastructure error; open it to see what Claude did.
 - If the claude.ai GitHub connection expires, routines skip runs for up to 72 hours and then turn off. Reconnect GitHub and switch them back on.
+
+## Maintenance notifications in GitHub
+
+`maintenance-alerts.yml` collects registered repository state with the existing
+worker reader (`RENOVATE_TOKEN`), then reconciles incident Issues using only the
+worker Actions job token (Contents read, Actions read, Issues write). It never
+checks out project PRs, reads CI logs, changes automerge policy or creates routines.
+Incident content is generated from validated identifiers and fixed reason codes;
+source Issue/PR text is treated only as data and is never copied into mentions.
+GitHub documents [Issue write permissions](https://docs.github.com/en/rest/issues/issues)
+and [mentions in Inbox notifications](https://docs.github.com/en/rest/activity/notifications).
+Actual Inbox receipt must still be demonstrated; email is outside this contract.
+Worker workflow/heartbeat reads also use the job token via `--collect-worker`;
+`--collect-projects` uses the reader only for registered project state. This avoids
+requiring Actions read on the cross-repository PAT. Both snapshots must complete
+before reconciliation; neither a partial snapshot nor an API error permits recovery.
+
+Current activation state: **delivery confirmed, schedule disabled**. The first
+bot-authored test reached email; after enabling personal On GitHub notifications,
+the owner approved a second test and confirmed it in GitHub Inbox. Both incidents'
+repeat and recovery checks passed without another mention. Private evidence retains run
+and Issue identities. `MAINTENANCE_ALERT_DELIVERY_CONFIRMED=true` records receipt;
+`MAINTENANCE_ALERTS_ENABLED=false` keeps the schedule off as requested. No cloud
+prompt or routine schedule was applied; those routines remain unknown/unmonitored.
+Manual mode defaults to `dry-run`; `bin/mw maintenance-alerts --dry-run` also makes
+zero writes. An API failure blocks reconciliation rather than reporting recovery.
+
+1. Publish the verified worker change under the normal pre-deploy procedure.
+   Set non-secret Actions variable `MAINTENANCE_ALERT_RECIPIENT` to one GitHub login.
+   Confirm that login has private-worker access. Keep both activation gates off.
+2. Run **Maintenance alerts → dry-run**. Check the selected registered incidents;
+   disabled scan/automerge schedules are excluded. A PR gets an alert after 24 hours
+   without head/CI progress; a lease after six hours. Young pending work and an empty
+   queue are normal. Needs-human uses the latest label-event identity; workflow
+   attempts and PR heads get separate keys. Repeated reasons do not repeat mentions.
+3. Run **delivery-test** once. The acceptance Issue must be authored by
+   `github-actions[bot]` and mention the configured recipient. Preserve run ID,
+   Issue ID and bot identity in private worker evidence. Ask the recipient to
+   confirm receipt in GitHub Inbox; a self-authored Issue is not delivery evidence.
+4. Repeat **delivery-test**: no additional mention. Run **test-recovery**: one
+   recovery comment and closure, without another mention. This mode touches only
+   the selected acceptance incident. A recovered test identity is never used for
+   a second ping. If the owner explicitly approves another test after changing
+   personal notification settings, use a new `test-id` such as `test-inbox-2`;
+   keep that identity for repeat/recovery checks and retain the original history.
+5. Record the owner's Inbox confirmation in private evidence before setting
+   `MAINTENANCE_ALERT_DELIVERY_CONFIRMED=true`. Only then optionally set
+   `MAINTENANCE_ALERTS_ENABLED=true`. Live manual reconciliation also requires
+   delivery confirmation; the one isolated acceptance incident is its only bypass.
+
+Routine monitoring is separate from alert delivery. Save the new `app/ROUTINE.md`
+prompt in each existing routine, confirm start/finish heartbeat events in its
+private worker health Issue, and record the actual owner-confirmed schedule in
+non-secret Actions variable `MAINTENANCE_ROUTINE_SCHEDULES`. Its shape, using a
+synthetic project, is:
+
+```json
+{"example":{"enabled":true,"owner_confirmed":true,"prompt_applied":true,"expected_at":"2026-12-07T08:00:00Z"}}
+```
+
+`expected_at` is a real weekly UTC anchor, never inferred from `registry.day`.
+The watchdog allows 24 hours after each seven-day slot and requires a first
+heartbeat before watching for omissions. Keep UTC anchors aligned when the cloud
+schedule changes at DST. Missing configuration, an unapplied prompt or no first
+heartbeat means **unknown/unmonitored**, never success. A launch with no heartbeat
+is “unconfirmed”; an observed failure records only its stage. A successful later
+session recovers earlier session failures. Existing cloud settings remain
+unapplied until explicitly saved and verified; updating git alone is insufficient.
+
+To disable notifications, set `MAINTENANCE_ALERTS_ENABLED=false` and avoid live
+manual reconciliation. This leaves ordinary scan, fixes, automerge and existing
+Issues intact. Set a routine schedule's `enabled=false` to stop watching weekly
+omissions. Removing/unsetting delivery confirmation blocks every ordinary live
+notification. No tokens or merge permissions need changing for rollback.
