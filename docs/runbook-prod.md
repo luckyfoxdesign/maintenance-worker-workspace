@@ -8,6 +8,7 @@ Operational reference for `maintenance-worker`. The worker has no servers and is
 |---|---|---|
 | Renovate, self-hosted | GitHub Actions of `app/` | daily; manual run with dry-run |
 | Vulnerability scan, vuelta | GitHub Actions of `app/` | daily |
+| Security PR automerge | GitHub Actions of `app/` | every 30 minutes; manual dry-run by default |
 | Project routine | Claude cloud routine, one per project | weekly on the project's day; API trigger for urgent fixes |
 | CI of a connected repo | GitHub Actions of that repo | every PR |
 | `mw` | host, routine VM, workflows of `app/` | by hand or as a step |
@@ -166,6 +167,41 @@ The workflow uses `RENOVATE_TOKEN` (never `GITHUB_TOKEN`) for cross-repository a
 
 In the Actions UI choose **Renovate → Run workflow**, keep **dry-run** enabled, and optionally select one `owner/repo` already present in the registry. Empty selection processes the registry; an unknown repo fails before Renovate starts. A scheduled run is live, while a manual run defaults to the full no-write preview. PR creation follows the project's weekly window; use its configured day for acceptance. New onboarding retains manual merge until explicitly approved. Opted-in projects use Renovate-managed PR automerge for green stable patch/minor updates on a subsequent run; major and 0.x updates remain manual, and failing CI blocks merging. GitHub platform automerge remains disabled.
 
+## Security PR Automerge
+
+`security-automerge.yml` runs every 30 minutes when the worker Actions variable
+`SECURITY_AUTOMERGE_ENABLED` is `true`, against the validated registry,
+using the existing `RENOVATE_TOKEN` (Contents/Pull requests write, Issues and
+Commit statuses read). It never checks out candidate PRs, approves reviews or
+bypasses repository rules. No additional routine or token is needed.
+
+`mw publish` records successful project verify and complete vulnerability rescan
+for the exact published SHA/Issue/target in an Issue comment. Only the PR author's
+publication comment with OWNER/MEMBER/COLLABORATOR association is accepted.
+The merger requires an open security Issue in fix-proposed, matching same-repo
+worker PR, successful check runs, GitHub Actions suites and latest commit statuses
+on that SHA. Missing, pending, skipped, cancelled and failed results block merge.
+Application-code fixes and security major updates qualify under the same gates.
+The PR must contain the current default-branch commit; an outdated branch waits
+for an update and fresh publication. Head/base and eligibility are re-read before
+the merge, which supplies the expected head SHA. Branch rules remain effective;
+without strict branch protection, a base advance after the final read remains a
+narrow race window. Issues are closed by GitHub's `Fixes #N` merge behavior; the
+merger does not independently declare a scan clean or change finding labels.
+
+Before publication run `app/bin/mw security-automerge --dry-run`. In Actions,
+choose **Security automerge → Run workflow**, keep dry-run enabled, and optionally
+select a registered project. After the first successful dry-run on worker main,
+enable `SECURITY_AUTOMERGE_ENABLED=true`; scheduled runs are then live. Old PRs without publication
+proof are skipped; re-run `mw publish --summary <file>` with the security Issue
+reference from their checkout to obtain fresh guard/rescan evidence. An already
+proposed security Issue can be republished without changing its labels. A new PR commit invalidates
+the old proof. Do not hand-edit publication markers.
+
+Disable only this automation with `gh workflow disable security-automerge.yml`
+in `app/`; resume with `gh workflow enable security-automerge.yml`. Scanning and
+fix routines can continue while merging is disabled.
+
 ## Rollback
 
 ```bash
@@ -179,6 +215,7 @@ The next workflow or routine run picks up the revert. To stop the worker at once
 cd app
 gh workflow disable renovate.yml
 gh workflow disable security-scan.yml
+gh workflow disable security-automerge.yml
 ```
 
 Then switch the project routines off on `claude.ai/code/routines`. Resume with `gh workflow enable` and the routine switch.
