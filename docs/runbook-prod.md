@@ -107,8 +107,11 @@ the upstream CI artifact retention dependency. Routine download uses its existin
 worker repository access; workflow download uses its job token with Contents read.
 
 Save the current `app/ROUTINE.md` prompt in the cloud routine before enabling its
-weekly schedule: include `llm-fix` security Issues and exclude pull requests and
-`no-fix`. The skill runs Vuelta first for package vulnerabilities; guard requires
+weekly schedule: it takes Issues from `app/bin/mw queue <project>`, which puts red
+Renovate PR Issues first, then security Issues by severity, and leaves out pull
+requests, `no-fix` and image findings. A routine saved with the older prompt keeps
+listing Issues oldest first until the owner saves the new prompt in each routine;
+a change in git does not update a saved prompt. The skill runs Vuelta first for package vulnerabilities; guard requires
 a complete rescan showing the requested finding absent. Scanner failure and
 image/deployment remediation are handed to a human. Source verification does not
 prove a running digest was fixed. Cloud settings require the owner when no
