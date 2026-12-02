@@ -2,6 +2,7 @@
 # Done index
 
 ## app
+- 2026-12-03 · [Приоритет очереди routine: красные Renovate PR раньше security, без image-находок](short/03-12-26-app-routine-queue-priority.md)
 - 2026-11-29 · [Явные директории security scan: registry → Issue → fix → guard](short/28-11-26-app-explicit-security-scan-targets.md)
 - 2026-11-29 · [Уведомлять в GitHub о неудачных исправлениях и сбоях обслуживания](short/29-11-26-app-maintenance-github-notifications.md)
 - 2026-11-29 · [Перед automerge требовать именно проверки приложения и учитывать их покрытие](short/29-11-26-app-security-automerge-required-verification.md)
