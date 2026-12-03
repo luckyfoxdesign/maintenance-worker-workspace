@@ -48,7 +48,12 @@ claude.ai, где их не видно и нельзя сравнить с ко�
   на 2026-12-03), поэтому новый промпт можно сохранять без отдельного push.
 - Actions variables содержат routine ID для трёх проектов, а в registry их два. Третью
   routine владелец либо выключает, либо подключает проект отдельной задачей.
+- 2026-12-03, задача 04: окружению routine нужен домен
+  `pkg-containers.githubusercontent.com` в **Allowed domains** (blob-хост базы Trivy на
+  `ghcr.io`, его нет в стандартном allowlist). Сетевые настройки окружения тоже входят в
+  `routine.json`.
 - Предположение о составе папки: `routine.json` (имя routine, repos, `MW_BASE_IMAGES`,
+  network access и allowed domains,
   день и UTC-время запуска, имя variable с routine ID, `enabled`), `prompt.txt` и
   `setup.sh` — сгенерированные из шаблонов файлы, которые копируются в claude.ai.
 - Имена проектов, ID routines и ссылки на сессии — только в приватном `app/`, не в
