@@ -1,6 +1,6 @@
 ---
-type: task
-status: todo
+type: done_long
+status: done
 project: app
 created: 2026-12-03
 area:
@@ -17,10 +17,14 @@ related_docs:
   - docs/runbook-prod.md
 ---
 
+**Commits:**
+- app `48bf02e` — "fix: note that MW_BASE_IMAGES does not cover the vuelta repair toolchain"
+
+
 # `vuelta fix` в облачной routine: package Issue доходит до fix-PR
 
-**Status:** todo, not started
-**Last checked:** 2026-12-03
+**Status:** done
+**Last checked:** 2026-12-04
 
 ## Goal
 
@@ -82,13 +86,14 @@ bash app/scripts/verify.sh
 
 ## Done When
 
-- [ ] Причина `package_environment_unavailable` установлена и устранена или вынесена.
+- [x] Причина `package_environment_unavailable` установлена и устранена или вынесена.
 - [ ] Одна package Issue после requeue доходит до fix-PR или до `needs-human` по
-  причине, не связанной с инфраструктурой.
-- [ ] Команды из `Verification` проходят.
-- [ ] Нет подтверждённых `blocker`/`high` из одного прохода `/review-task`.
-- [ ] Дифф в пределах `Change Budget`.
-- [ ] Ревью проходило не больше одного раза.
+  причине, не связанной с инфраструктурой. — перенесено в
+  `03-12-26-app-04c-routine-vuelta-toolchain-adoption` (решение владельца, см. Closure).
+- [x] Команды из `Verification` проходят.
+- [x] Нет подтверждённых `blocker`/`high` из одного прохода `/review-task`.
+- [x] Дифф в пределах `Change Budget`.
+- [x] Ревью проходило не больше одного раза.
 
 ## Stop Conditions
 
@@ -96,7 +101,52 @@ bash app/scripts/verify.sh
 - Причина в коде vuelta — вынести в её workspace, не патчить бинарник в worker.
 - Нужен платный Docker Hub или новые секреты — решение владельца.
 
+## Progress — 2026-12-03
+
+- Причина установлена по исходникам vuelta `99e2c7b` (то же на её `main` `36ef129`),
+  облачный прогон диагностики пропущен по решению владельца:
+  - `internal/toolchain/build.go:244` — `docker build --pull`: базовый образ всегда
+    тянется с Docker Hub, локальная CA-копия из `MW_BASE_IMAGES` не используется
+    (поэтому её добавление ничего не изменило, тот же 429);
+  - `# syntax=docker/dockerfile:1.7` в `scanner-images/*.Dockerfile` — ещё один pull
+    с Docker Hub;
+  - CA машины (`ca_certificate_file`) в сборку toolchain не передаётся, только в
+    run-контейнеры: `npm install` в `RUN` не прошёл бы TLS за прокси;
+  - сборка egress proxy (`internal/egress/egress.go:302`) тоже с `--pull`.
+- Подделка тега `vuelta-scanner-cache:<key>` из `setup.sh` отвергнута: обходит
+  `validateBuiltDefault`.
+- Вынесено в vuelta: `docs/backlog/bugs/03-12-26-app-toolchain-build-forced-pull.md`.
+- `app/ROUTINE.md`: уточнено, что `MW_BASE_IMAGES` не покрывает сборку toolchain vuelta.
+- `bash app/scripts/verify.sh` → `OK: all configured gates passed`.
+- Осталось после выпуска vuelta: зеркало бинаря и checksum в `app/bin/mw`, requeue одной
+  package Issue, один прогон routine.
+
+## Closure — 2026-12-03
+
+- Решение владельца: разделить и закрыть. Причина установлена и вынесена в vuelta;
+  принятие исправленной vuelta, requeue и прогон routine — в
+  `03-12-26-app-04c-routine-vuelta-toolchain-adoption`.
+- Gate при закрытии: `bash app/scripts/verify.sh` → exit 0,
+  `OK: all configured gates passed`.
+- Ревью (один проход): `NO_BLOCKING_FINDINGS`; дифф — 1 строка в `app/ROUTINE.md`
+  (1 из 3 файлов бюджета), без зависимостей.
+
 ## Related
 
 - `03-12-26-app-04-routine-scanner-ca-adoption` — база Trivy в облаке.
 - `03-12-26-app-renovate-npm-allow-remote` — Renovate-путь обновления пакетов.
+
+## Verification Evidence
+
+- Причина установлена и вынесена: исходники vuelta `99e2c7b` (и `main` `36ef129`) —
+  `internal/toolchain/build.go:244` `docker build --pull`, `# syntax=docker/dockerfile:1.7`
+  в `scanner-images/*.Dockerfile`, CA машины не передаётся в сборку toolchain,
+  `internal/egress/egress.go:302` тоже `--pull`; bug в workspace vuelta
+  `docs/backlog/bugs/03-12-26-app-toolchain-build-forced-pull.md`.
+- Fix-PR через routine: не выполнено здесь, перенесено в
+  `03-12-26-app-04c-routine-vuelta-toolchain-adoption` (решение владельца).
+- `bash app/scripts/verify.sh` → exit 0, `OK: all configured gates passed`.
+- Ревью: один проход, `NO_BLOCKING_FINDINGS`.
+- Бюджет: app `48bf02e` — 1 файл (`ROUTINE.md`, +1 строка), без зависимостей.
+
+[Short summary](../short/03-12-26-app-04b-routine-vuelta-fix-environment.md)

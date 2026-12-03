@@ -2,6 +2,7 @@
 # Done index
 
 ## app
+- 2026-12-04 · [`vuelta fix` в облачной routine: причина `package_environment_unavailable` вынесена в vuelta](short/03-12-26-app-04b-routine-vuelta-fix-environment.md)
 - 2026-12-03 · [Один security Issue на образ вместо Issue на каждую пару CVE × пакет](short/03-12-26-app-02-security-group-image-findings.md)
 - 2026-12-03 · [Уязвимость в базовом образе закрывается PR с обновлением образа](short/03-12-26-app-03-image-base-update-flow.md)
 - 2026-12-03 · [Routine скачивает базу Trivy: принять готовый worker PR с CA сканера](short/03-12-26-app-04-routine-scanner-ca-adoption.md)
