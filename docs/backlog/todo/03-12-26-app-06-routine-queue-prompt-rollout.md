@@ -49,7 +49,7 @@ related_docs:
   heartbeat (`routine-health`).
 - Сохранение промпта в routine и Run now выполняет владелец или агент через `/schedule`,
   но только после подтверждения владельца в сессии для каждой routine.
-- Пересекается с шагом 3 задачи `03-12-26-app-maintenance-alerts-activation`
+- Пересекается с шагом 3 задачи `03-12-26-app-01-maintenance-alerts-activation`
   (сохранить промпт и дождаться heartbeat). Эта задача выполняет этот шаг;
   alerts-задача использует её evidence и шаг не повторяет.
 - Имена проектов, ID routines, ссылки на сессии и Issues — только в приватном
@@ -149,6 +149,6 @@ start/finish в health Issue worker-репо.
 ## Related
 
 - `03-12-26-app-routine-queue-priority` (done) — реализация `mw queue`.
-- `03-12-26-app-maintenance-alerts-activation` — шаг 3 закрывается этой задачей.
+- `03-12-26-app-01-maintenance-alerts-activation` — шаг 3 закрывается этой задачей.
 - `26-11-26-app-server-maintenance-pilot-activation` (SM-06d) — включение расписаний.
 - `docs/runbook-prod.md`: Pre-Deploy Checks, Manual Routine Transition To Main, Rollback.

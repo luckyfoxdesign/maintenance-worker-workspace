@@ -231,12 +231,12 @@ dry-run подключённого проекта без Issue writes и routine
 Пункты 1–7 выполнены, но цикл из раздела «Цель» не замкнут. Порядок работ:
 
 1. Уведомления: Maintenance alerts включены 2026-12-03; остались heartbeat routines —
-   `03-12-26-app-maintenance-alerts-activation`.
-2. Одна Issue на образ — `03-12-26-app-security-group-image-findings`.
-3. Образ обновляется PR, старые image Issues закрываются — `03-12-26-app-image-base-update-flow`.
-4. База Trivy в облачной routine, иначе пакеты не чинятся — `03-12-26-app-routine-scanner-ca-adoption`.
-5. Lock file maintenance с automerge — `03-12-26-app-renovate-lockfile-automerge`.
-6. Порядок очереди routine — `03-12-26-app-routine-queue-prompt-rollout`.
+   `03-12-26-app-01-maintenance-alerts-activation`.
+2. Одна Issue на образ — `03-12-26-app-02-security-group-image-findings`.
+3. Образ обновляется PR, старые image Issues закрываются — `03-12-26-app-03-image-base-update-flow`.
+4. База Trivy в облачной routine, иначе пакеты не чинятся — `03-12-26-app-04-routine-scanner-ca-adoption`.
+5. Lock file maintenance с automerge — `03-12-26-app-05-renovate-lockfile-automerge`.
+6. Порядок очереди routine — `03-12-26-app-06-routine-queue-prompt-rollout`.
 
 Задачи со `status: blocked` (подключение остальных проектов, доказательства деплоя,
 сквозная приёмка SM-06d, Bun) ждут, пока критерии цели не выполнены на подключённых
