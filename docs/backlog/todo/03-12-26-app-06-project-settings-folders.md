@@ -52,6 +52,13 @@ claude.ai, где их не видно и нельзя сравнить с ко�
   `pkg-containers.githubusercontent.com` в **Allowed domains** (blob-хост базы Trivy на
   `ghcr.io`, его нет в стандартном allowlist). Сетевые настройки окружения тоже входят в
   `routine.json`.
+- 2026-12-03, задача 04: `MW_BASE_IMAGES` должен включать не только `FROM` проекта, но и
+  базовые образы инструментов vuelta для его стека (для npm — `node:22-bookworm-slim` из
+  `scanner-images/node-ncu.Dockerfile`), иначе `vuelta fix` в облаке падает на 429 Docker
+  Hub и на TLS npm. Генерация должна выводить этот список из стека целей registry.
+  Отдельный вариант снижения зависимости от Docker Hub — `--registry-mirror` для `dockerd`
+  в `routine/setup.sh` (`mirror.gcr.io` входит в стандартный allowlist через `*.gcr.io`);
+  проверить отдельно, в задачу не входит без подтверждения.
 - Предположение о составе папки: `routine.json` (имя routine, repos, `MW_BASE_IMAGES`,
   network access и allowed domains,
   день и UTC-время запуска, имя variable с routine ID, `enabled`), `prompt.txt` и
