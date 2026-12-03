@@ -3,6 +3,7 @@
 
 ## app
 - 2026-12-03 · [Один security Issue на образ вместо Issue на каждую пару CVE × пакет](short/03-12-26-app-02-security-group-image-findings.md)
+- 2026-12-03 · [Routine скачивает базу Trivy: принять готовый worker PR с CA сканера](short/03-12-26-app-04-routine-scanner-ca-adoption.md)
 - 2026-12-03 · [Renovate не обновляет npm lockfile: EALLOWREMOTE в npm 12](short/03-12-26-app-renovate-npm-allow-remote.md)
 - 2026-12-03 · [Приоритет очереди routine: красные Renovate PR раньше security, без image-находок](short/03-12-26-app-routine-queue-priority.md)
 - 2026-12-03 · [Image Issues не закрываются: vuelta отдаёт голый digest базового образа](short/03-12-26-app-security-bare-base-digest.md)
