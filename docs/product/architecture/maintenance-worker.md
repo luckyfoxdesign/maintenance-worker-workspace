@@ -243,7 +243,8 @@ dry-run подключённого проекта без Issue writes и routine
    `03-12-26-app-01-maintenance-alerts-activation`.
 2. Одна Issue на образ — `03-12-26-app-02-security-group-image-findings`.
 3. Образ обновляется PR, старые image Issues закрываются — `03-12-26-app-03-image-base-update-flow`.
-4. База Trivy в облачной routine, иначе пакеты не чинятся — `03-12-26-app-04-routine-scanner-ca-adoption`.
+4. База Trivy в облачной routine — выполнено (`03-12-26-app-04-routine-scanner-ca-adoption`);
+   `vuelta fix` в облачной routine доходит до fix-PR — `03-12-26-app-04b-routine-vuelta-fix-environment`.
 5. Lock file maintenance с automerge — `03-12-26-app-05-renovate-lockfile-automerge`.
 6. Папка настроек каждого проекта и новые промпты routines — `03-12-26-app-06-project-settings-folders`.
 7. Уведомления о PR Renovate и fix-PR, ждущих человека — `03-12-26-app-07-alerts-pr-awaiting-human`.
