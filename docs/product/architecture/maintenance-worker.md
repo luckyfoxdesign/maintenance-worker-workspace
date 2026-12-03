@@ -23,9 +23,11 @@ Worker держит подключённые проекты и их Docker-об�
 
 1. **Скан.** Ежедневно vuelta сканирует зависимости проекта по lockfile и Docker-образ:
    базовый образ и его ОС-пакеты.
-2. **Задача.** Каждая причина обновления — одна GitHub Issue с объяснением: что обновить,
-   с какой версии на какую и зачем (CVE и severity, сломанный Renovate-PR, major).
-   Образ даёт одну Issue на образ со списком CVE, а не Issue на пару CVE × пакет.
+2. **Задача.** Каждая причина обновления — одна GitHub Issue или PR с объяснением: что
+   обновить, с какой версии на какую и зачем. Уязвимость и сломанный Renovate-PR дают
+   Issue (CVE и severity, лог CI); плановое и major-обновление — PR Renovate с release
+   notes, без отдельной Issue. Образ даёт одну Issue на образ со списком CVE, а не Issue
+   на пару CVE × пакет.
 3. **Обновление.** Worker сам готовит PR: зависимости — Renovate или `vuelta fix`,
    образ — новый тег или digest базового образа в Dockerfile/Compose. Зелёный CI —
    merge автоматически, Issue закрывается.
@@ -237,6 +239,9 @@ dry-run подключённого проекта без Issue writes и routine
 4. База Trivy в облачной routine, иначе пакеты не чинятся — `03-12-26-app-04-routine-scanner-ca-adoption`.
 5. Lock file maintenance с automerge — `03-12-26-app-05-renovate-lockfile-automerge`.
 6. Порядок очереди routine — `03-12-26-app-06-routine-queue-prompt-rollout`.
+7. Уведомления о PR Renovate и fix-PR, ждущих человека — `03-12-26-app-07-alerts-pr-awaiting-human`.
+8. Приёмка цели живыми данными — `03-12-26-app-08-goal-acceptance`; после неё
+   размораживаются задачи со `status: blocked`.
 
 Задачи со `status: blocked` (подключение остальных проектов, доказательства деплоя,
 сквозная приёмка SM-06d, Bun) ждут, пока критерии цели не выполнены на подключённых

@@ -7,6 +7,7 @@
 
 ### app/.github/workflows/
 - blocked · 26-11-26-app-server-maintenance-pilot-activation — «SM-06d — Сквозная приёмка и включение обслуживания одного пилота»
+- todo · 03-12-26-app-08-goal-acceptance — «Приёмка основной цели на подключённых проектах»
 
 ### app/.github/workflows/maintenance-alerts.yml
 - todo · 03-12-26-app-01-maintenance-alerts-activation — «Включить Maintenance alerts и мониторинг routines»
@@ -19,21 +20,22 @@
 - todo · 03-12-26-app-06-routine-queue-prompt-rollout — «Выкатить `mw queue`: push worker main и новый промпт в каждой routine»
 
 ### app/SECURITY-SCAN.md
-- blocked · 29-11-26-app-11-security-deployment-evidence — «Показывать отдельно исправление в коде и подтверждение исправления на сервере»
+- blocked · 29-11-26-app-13-security-deployment-evidence — «Показывать отдельно исправление в коде и подтверждение исправления на сервере»
 
 ### app/bin/mw
 - blocked · 26-11-26-app-server-maintenance-pilot-activation — «SM-06d — Сквозная приёмка и включение обслуживания одного пилота»
-- blocked · 27-11-26-app-07-publish-relative-summary-path — «`mw publish --summary` с относительным путём из подкаталога»
-- blocked · 29-11-26-app-11-security-deployment-evidence — «Показывать отдельно исправление в коде и подтверждение исправления на сервере»
-- blocked · 30-11-26-app-08-security-scan-bun-targets — «Сканирование Bun-проектов: зависимости из `bun.lock` и база `oven/bun`»
+- blocked · 27-11-26-app-09-publish-relative-summary-path — «`mw publish --summary` с относительным путём из подкаталога»
+- blocked · 29-11-26-app-13-security-deployment-evidence — «Показывать отдельно исправление в коде и подтверждение исправления на сервере»
+- blocked · 30-11-26-app-10-security-scan-bun-targets — «Сканирование Bun-проектов: зависимости из `bun.lock` и база `oven/bun`»
 - todo · 03-12-26-app-03-image-base-update-flow — «Уязвимость в базовом образе закрывается PR с обновлением образа»
 - todo · 03-12-26-app-04-routine-scanner-ca-adoption — «Routine скачивает базу Trivy: принять готовый worker PR с CA сканера»
 - todo · 03-12-26-app-06-routine-queue-prompt-rollout — «Выкатить `mw queue`: push worker main и новый промпт в каждой routine»
+- todo · 03-12-26-app-08-goal-acceptance — «Приёмка основной цели на подключённых проектах»
 - wip · 30-11-26-app-publish-failed-unsafe-target — «Allow failed publication to release an unsafe-target claim»
 
 ### app/registry.json
-- blocked · 27-11-26-app-09-server-maintenance-connect-stateless-fleet — «Подключить все stateless-проекты из инвентаря traefik-apps»
-- blocked · 27-11-26-app-10-server-maintenance-connect-stateful-fleet — «Подключить все stateful-проекты из инвентаря traefik-apps»
+- blocked · 27-11-26-app-11-server-maintenance-connect-stateless-fleet — «Подключить все stateless-проекты из инвентаря traefik-apps»
+- blocked · 27-11-26-app-12-server-maintenance-connect-stateful-fleet — «Подключить все stateful-проекты из инвентаря traefik-apps»
 
 ### app/renovate/default.json
 - todo · 03-12-26-app-03-image-base-update-flow — «Уязвимость в базовом образе закрывается PR с обновлением образа»
@@ -41,18 +43,19 @@
 
 ### app/scripts/maintenance-alerts.sh
 - todo · 03-12-26-app-01-maintenance-alerts-activation — «Включить Maintenance alerts и мониторинг routines»
+- todo · 03-12-26-app-07-alerts-pr-awaiting-human — «Alerts о PR Renovate и fix-PR, которые ждут человека»
 
 ### app/scripts/security-cache.sh
 - todo · 03-12-26-app-04-routine-scanner-ca-adoption — «Routine скачивает базу Trivy: принять готовый worker PR с CA сканера»
 
 ### app/scripts/security-report.jq
-- blocked · 29-11-26-app-11-security-deployment-evidence — «Показывать отдельно исправление в коде и подтверждение исправления на сервере»
-- blocked · 30-11-26-app-08-security-scan-bun-targets — «Сканирование Bun-проектов: зависимости из `bun.lock` и база `oven/bun`»
+- blocked · 29-11-26-app-13-security-deployment-evidence — «Показывать отдельно исправление в коде и подтверждение исправления на сервере»
+- blocked · 30-11-26-app-10-security-scan-bun-targets — «Сканирование Bun-проектов: зависимости из `bun.lock` и база `oven/bun`»
 - todo · 03-12-26-app-02-security-group-image-findings — «Один security Issue на образ вместо Issue на каждую пару CVE × пакет»
 - todo · 03-12-26-app-03-image-base-update-flow — «Уязвимость в базовом образе закрывается PR с обновлением образа»
 
 ### app/scripts/security-scan.sh
-- blocked · 29-11-26-app-11-security-deployment-evidence — «Показывать отдельно исправление в коде и подтверждение исправления на сервере»
+- blocked · 29-11-26-app-13-security-deployment-evidence — «Показывать отдельно исправление в коде и подтверждение исправления на сервере»
 
 ### app/scripts/security-sync.sh
 - todo · 03-12-26-app-02-security-group-image-findings — «Один security Issue на образ вместо Issue на каждую пару CVE × пакет»
@@ -62,15 +65,18 @@
 ### app/src/...
 - todo · 00-00-00-app-example-task — «Example Task»
 
+### app/test/maintenance-alerts.bats
+- todo · 03-12-26-app-07-alerts-pr-awaiting-human — «Alerts о PR Renovate и fix-PR, которые ждут человека»
+
 ### app/test/mw.bats
-- blocked · 27-11-26-app-07-publish-relative-summary-path — «`mw publish --summary` с относительным путём из подкаталога»
+- blocked · 27-11-26-app-09-publish-relative-summary-path — «`mw publish --summary` с относительным путём из подкаталога»
 - wip · 30-11-26-app-publish-failed-unsafe-target — «Allow failed publication to release an unsafe-target claim»
 
 ### app/test/renovate.cjs
 - todo · 03-12-26-app-05-renovate-lockfile-automerge — «Automerge для lock file maintenance при зелёном CI»
 
 ### app/test/security-targets.bats
-- blocked · 30-11-26-app-08-security-scan-bun-targets — «Сканирование Bun-проектов: зависимости из `bun.lock` и база `oven/bun`»
+- blocked · 30-11-26-app-10-security-scan-bun-targets — «Сканирование Bun-проектов: зависимости из `bun.lock` и база `oven/bun`»
 
 ### app/test/security.bats
 - todo · 03-12-26-app-02-security-group-image-findings — «Один security Issue на образ вместо Issue на каждую пару CVE × пакет»
