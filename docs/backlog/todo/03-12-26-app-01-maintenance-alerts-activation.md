@@ -18,7 +18,7 @@ related_docs:
 
 # Включить Maintenance alerts и мониторинг routines
 
-**Status:** todo — шаги 1–2 выполнены 2026-12-03, остались heartbeat routines и `MAINTENANCE_ROUTINE_SCHEDULES`
+**Status:** todo — шаги 1–2 выполнены 2026-12-03; промпты и heartbeat routines перенесены в задачу 06
 **Last checked:** 2026-12-03
 
 ## Goal
@@ -77,23 +77,20 @@ gh variable list -R luckyfoxdesign/maintenance-worker-app
 gh run list -R luckyfoxdesign/maintenance-worker-app --workflow maintenance-alerts.yml --limit 3 --json event,conclusion
 ```
 
-Ожидаемо: `MAINTENANCE_ALERTS_ENABLED=true`, `MAINTENANCE_ROUTINE_SCHEDULES` содержит каждый
-проект registry; последний `schedule`-запуск — `success`, не `skipped`.
+Ожидаемо: `MAINTENANCE_ALERTS_ENABLED=true`; последний `schedule`-запуск — `success`, не `skipped`.
 
 ## Implementation Steps
 
 1. Запустить **Maintenance alerts → dry-run**, разобрать инциденты с владельцем.
 2. С подтверждения владельца выставить `MAINTENANCE_ALERTS_ENABLED=true`.
-3. Владелец сохраняет текущий промпт `app/ROUTINE.md` в каждой cloud routine; дождаться
-   пары start/finish heartbeat в health Issue worker-репо.
-4. Выставить `MAINTENANCE_ROUTINE_SCHEDULES` с реальными UTC-якорями.
-5. Обновить «Current activation state» в `docs/runbook-prod.md`.
+3. Промпты routines, heartbeat и `MAINTENANCE_ROUTINE_SCHEDULES` перенесены в
+   `03-12-26-app-06-project-settings-folders` (решение владельца 2026-12-03).
+4. Обновить «Current activation state» в `docs/runbook-prod.md`.
 
 ## Done When
 
 - [ ] Dry-run выполнен, владелец просмотрел инциденты (evidence в приватном worker-репо).
 - [ ] Плановый запуск `Maintenance alerts` — `success`.
-- [ ] Для каждой routine есть start/finish heartbeat и запись в `MAINTENANCE_ROUTINE_SCHEDULES`.
 - [ ] Команды из `Verification` проходят.
 - [ ] Нет подтверждённых `blocker`/`high` из одного прохода `/review-task`.
 - [ ] Дифф в пределах `Change Budget`.

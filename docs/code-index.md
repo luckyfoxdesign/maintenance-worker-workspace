@@ -17,7 +17,7 @@
 
 ### app/ROUTINE.md
 - todo · 03-12-26-app-01-maintenance-alerts-activation — «Включить Maintenance alerts и мониторинг routines»
-- todo · 03-12-26-app-06-routine-queue-prompt-rollout — «Выкатить `mw queue`: push worker main и новый промпт в каждой routine»
+- todo · 03-12-26-app-06-project-settings-folders — «Своя папка настроек для каждого подключённого проекта и новые промпты routines»
 
 ### app/SECURITY-SCAN.md
 - blocked · 29-11-26-app-13-security-deployment-evidence — «Показывать отдельно исправление в коде и подтверждение исправления на сервере»
@@ -29,17 +29,21 @@
 - blocked · 30-11-26-app-10-security-scan-bun-targets — «Сканирование Bun-проектов: зависимости из `bun.lock` и база `oven/bun`»
 - todo · 03-12-26-app-03-image-base-update-flow — «Уязвимость в базовом образе закрывается PR с обновлением образа»
 - todo · 03-12-26-app-04-routine-scanner-ca-adoption — «Routine скачивает базу Trivy: принять готовый worker PR с CA сканера»
-- todo · 03-12-26-app-06-routine-queue-prompt-rollout — «Выкатить `mw queue`: push worker main и новый промпт в каждой routine»
+- todo · 03-12-26-app-06-project-settings-folders — «Своя папка настроек для каждого подключённого проекта и новые промпты routines»
 - todo · 03-12-26-app-08-goal-acceptance — «Приёмка основной цели на подключённых проектах»
 - wip · 30-11-26-app-publish-failed-unsafe-target — «Allow failed publication to release an unsafe-target claim»
 
 ### app/registry.json
 - blocked · 27-11-26-app-11-server-maintenance-connect-stateless-fleet — «Подключить все stateless-проекты из инвентаря traefik-apps»
 - blocked · 27-11-26-app-12-server-maintenance-connect-stateful-fleet — «Подключить все stateful-проекты из инвентаря traefik-apps»
+- todo · 03-12-26-app-06-project-settings-folders — «Своя папка настроек для каждого подключённого проекта и новые промпты routines»
 
 ### app/renovate/default.json
 - todo · 03-12-26-app-03-image-base-update-flow — «Уязвимость в базовом образе закрывается PR с обновлением образа»
 - todo · 03-12-26-app-05-renovate-lockfile-automerge — «Automerge для lock file maintenance при зелёном CI»
+
+### app/routine/setup.sh
+- todo · 03-12-26-app-06-project-settings-folders — «Своя папка настроек для каждого подключённого проекта и новые промпты routines»
 
 ### app/scripts/maintenance-alerts.sh
 - todo · 03-12-26-app-01-maintenance-alerts-activation — «Включить Maintenance alerts и мониторинг routines»
@@ -61,6 +65,9 @@
 - todo · 03-12-26-app-02-security-group-image-findings — «Один security Issue на образ вместо Issue на каждую пару CVE × пакет»
 - todo · 03-12-26-app-03-image-base-update-flow — «Уязвимость в базовом образе закрывается PR с обновлением образа»
 - wip · 30-11-26-app-security-sync-dry-run-pipe — «Security sync dry-run exits on an existing Issue update»
+
+### app/scripts/verify.sh
+- todo · 03-12-26-app-06-project-settings-folders — «Своя папка настроек для каждого подключённого проекта и новые промпты routines»
 
 ### app/src/...
 - todo · 00-00-00-app-example-task — «Example Task»
