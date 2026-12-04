@@ -248,7 +248,8 @@ dry-run подключённого проекта без Issue writes и routine
 3. Образ обновляется PR, старые image Issues закрываются — `03-12-26-app-03-image-base-update-flow`.
 4. База Trivy в облачной routine — выполнено (`03-12-26-app-04-routine-scanner-ca-adoption`);
    `vuelta fix` в облачной routine доходит до fix-PR — `03-12-26-app-04b-routine-vuelta-fix-environment`.
-5. Lock file maintenance с automerge — `03-12-26-app-05-renovate-lockfile-automerge`.
+5. Lock file maintenance с automerge — выполнено для npm, uv остаётся ручным
+   (`03-12-26-app-05-renovate-lockfile-automerge`).
 6. Папка настроек каждого проекта и новые промпты routines — `03-12-26-app-06-project-settings-folders`.
 7. Уведомления о PR Renovate и fix-PR, ждущих человека — `03-12-26-app-07-alerts-pr-awaiting-human`.
 8. Приёмка цели живыми данными — `03-12-26-app-08-goal-acceptance`; после неё
