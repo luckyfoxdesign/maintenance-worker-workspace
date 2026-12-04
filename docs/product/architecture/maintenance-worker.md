@@ -118,6 +118,9 @@ vuelta (ежедневно) ─ находка ──┤
 - `minimumReleaseAge: 3 days`.
 - major stateful-образов (postgres, mysql, mariadb, mongo, redis, valkey) — без automerge и без LLM, только ручное решение.
 - rebase только при конфликте; lock file maintenance — в окно проекта.
+- lock file maintenance npm — automerge при зелёном CI: у него нет даты релиза, поэтому
+  проверка возраста в Renovate не требует её (`timestamp-optional`), а 3 дня соблюдает сам
+  npm через `--before`. uv и другие lockfile — ручной merge: возраст там не проверяется.
 - Обновляются npm, `pyproject.toml` с `uv.lock`, Dockerfile, Compose, GitHub Actions.
 - Dependency Dashboard включён; security-PR (`vulnerabilityAlerts`) выключены.
 
