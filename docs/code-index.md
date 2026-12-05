@@ -14,7 +14,6 @@
 ### app/bin/mw
 - todo · 03-12-26-app-04c-routine-vuelta-toolchain-adoption — «Принять vuelta без forced pull: package Issue в routine доходит до fix-PR»
 - todo · 03-12-26-app-08-goal-acceptance — «Приёмка основной цели на подключённых проектах»
-- todo · 05-12-26-app-mw-ci-check-pat-check-runs — «`mw` ci_check читает check runs: проверить токен routine, при 403 перейти на Actions runs»
 
 ### app/renovate/default.json
 - todo · 03-12-26-app-03c-image-base-update-live-check — «Живая проверка: новый digest базового образа закрывает image Issue»
@@ -27,9 +26,6 @@
 
 ### app/src/...
 - todo · 00-00-00-app-example-task — «Example Task»
-
-### app/test/mw.bats
-- todo · 05-12-26-app-mw-ci-check-pat-check-runs — «`mw` ci_check читает check runs: проверить токен routine, при 403 перейти на Actions runs»
 
 ### app/test/security-automerge.bats
 - wip · 05-12-26-app-security-automerge-check-runs-pat — «Security automerge молча пропускает PR: fine-grained PAT не читает check runs»

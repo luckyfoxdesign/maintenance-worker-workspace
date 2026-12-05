@@ -1,6 +1,6 @@
 ---
-type: task
-status: todo
+type: done_long
+status: done
 project: app
 created: 2026-12-05
 area:
@@ -16,10 +16,14 @@ related_docs:
   - app/ROUTINE.md
 ---
 
+**Commits:**
+- workspace `3427ea4` — "docs: name the identities mw uses to read CI"
+
+
 # `mw` ci_check читает check runs: проверить токен routine, при 403 перейти на Actions runs
 
-**Status:** todo, not started
-**Last checked:** 2026-12-05
+**Status:** done
+**Last checked:** 2026-12-06
 
 ## Goal
 
@@ -93,15 +97,40 @@ gh api "repos/<private-repo>/commits/<default-sha>/check-runs?per_page=1" --jq .
 
 ## Done When
 
-- [ ] Записан результат шага 1 для идентичности routine и хоста: 200 или 403, дата, репо
+- [x] Записан результат шага 1 для идентичности routine и хоста: 200 или 403, дата, репо
       без имени в публичных docs.
-- [ ] Если 403 есть: `ci_check` читает Actions runs и statuses, тесты из `Verification`
+- [x] Если 403 есть: `ci_check` читает Actions runs и statuses, тесты из `Verification`
       проходят. Если нет: код не менялся, решение записано.
-- [ ] Runbook или `app/ROUTINE.md` называет, под какой идентичностью `ci_check` читает CI
+- [x] Runbook или `app/ROUTINE.md` называет, под какой идентичностью `ci_check` читает CI
       и какие права ей нужны.
-- [ ] Нет подтверждённых `blocker`/`high` из одного прохода `/review-task`.
-- [ ] Дифф в пределах `Change Budget`.
+- [x] Нет подтверждённых `blocker`/`high` из одного прохода `/review-task`.
+- [x] Дифф в пределах `Change Budget`.
+
+## Step 1 Evidence
+
+- Хост, 2026-12-05, `gh auth` владельца (OAuth, scopes `gist`, `read:org`, `repo`):
+  `gh api repos/<private-repo>/commits/<default-sha>/check-runs?per_page=1 --jq .total_count`
+  на двух подключённых приватных репо → 200, `2` и `1`.
+- Routine, claude.ai GitHub connection: косвенно. `scan_repo` всегда вызывает `ci_check`
+  для default branch, а при ошибке scan падает с `cannot read CI`, и routine пишет
+  `failure scan`. Запуски 2026-12-05 19:03Z обеих routines дошли до heartbeat
+  `finish/finish`. Сбои `failure scan` в 18:51Z вызваны jq argv (исправлено в app
+  `9206ee1`, 19:02Z), а не 403. Прямой вызов `gh api` в сессии routine не делался.
+- Решение: 403 нет ни у одной идентичности `ci_check`, поэтому `app/bin/mw` не меняется
+  (0 production-файлов). Идентичность и права записаны в `docs/runbook-prod.md` → «Where
+  It Runs».
 
 ## Related
 
 - `docs/wip/05-12-26-app-security-automerge-check-runs-pat.md`
+
+## Verification Evidence
+
+- Шаг 1: хост → 200 на двух приватных репо; routine → 200 косвенно, через heartbeat `finish`
+  после обязательного `ci_check` в scan (подробно в «Step 1 Evidence»).
+- Код: 403 нет, `app/bin/mw` не менялся, 0 production-файлов. Решение записано в «Step 1 Evidence».
+- Runbook: `docs/runbook-prod.md` → «Where It Runs» называет обе идентичности и права (workspace `3427ea4`).
+- `bash app/scripts/verify.sh` → `OK: all configured gates passed` (262 Bats, 0 `not ok`); `scripts/verify.sh` → OK.
+- Ревью: один проход, `NO_BLOCKING_FINDINGS`.
+
+[Short summary](../short/05-12-26-app-mw-ci-check-pat-check-runs.md)
