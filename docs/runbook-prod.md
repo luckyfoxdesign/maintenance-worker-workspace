@@ -315,6 +315,13 @@ Worker workflow/heartbeat reads also use the job token via `--collect-worker`;
 requiring Actions read on the cross-repository PAT. Both snapshots must complete
 before reconciliation; neither a partial snapshot nor an API error permits recovery.
 
+PR coverage: same-repository open PRs (never forks) that are security PRs (label
+`security` or closing a security Issue) or come from a worker branch — Renovate
+`renovate/…` or a routine fix-PR `claude/mw-<N>`. PRs from other owner branches are
+out of scope. A Renovate PR whose `renovate/stability-days` commit status is still
+`pending` is waiting for `minimumReleaseAge` and gets no alert; a failed status read
+fails collection. A green, mergeable PR stalled for 24 hours is `pr-awaiting-merge`.
+
 Current activation state: **enabled** since 2026-12-03. Delivery was confirmed in
 GitHub Inbox on 2026-11-29 (`MAINTENANCE_ALERT_DELIVERY_CONFIRMED=true`). On
 2026-12-03 the owner reviewed the dry-run incident list and approved
