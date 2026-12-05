@@ -45,6 +45,7 @@ SM-09. Never copy private repo names, source lists or evidence URLs to public do
 
 - Workflows and routines take the worker code from `main` of `app/`: a push there takes effect on the next run.
 - A routine works through the claude.ai GitHub connection, so its commits and PRs carry the owner's GitHub user. Routines get none of the secrets below; do not add them to routine environments.
+- `mw` reads CI (`ci_check`: check runs and commit statuses) as whoever runs it: on the host, the owner's `gh auth` (OAuth token, scope `repo`); in a routine, the claude.ai GitHub connection. Both read check runs of private repos (checked 2026-12-05), and `mw` needs no other rights for CI. Do not run `mw scan` or `mw status` with a fine-grained PAT: it cannot read check runs, and the command stops with `cannot read CI`.
 - GitHub Free: private repos have no branch protection and get 2000 Actions minutes a month. Routine runs draw down the Claude subscription (`claude.ai/settings/usage`).
 
 ## Manual Routine Transition To Main
