@@ -132,7 +132,7 @@ Worker tokens live only in GitHub Actions secrets of `app/`: never in git, `.env
 
 | Secret | Used by | Token and access |
 |---|---|---|
-| `RENOVATE_TOKEN` | Renovate workflow | fine-grained PAT for the worker and connected repos: write — Contents, Pull requests, Issues, Workflows, Commit statuses. For the pilot, select only the worker and pilot repositories. Checks is not a fine-grained PAT permission. |
+| `RENOVATE_TOKEN` | Renovate workflow | fine-grained PAT for the worker and connected repos: write — Contents, Pull requests, Issues, Workflows, Commit statuses; read — Actions (Maintenance alerts read PR head CI runs). For the pilot, select only the worker and pilot repositories. Checks is not a fine-grained PAT permission. |
 | `SECURITY_TOKEN` | vulnerability scan | fine-grained PAT: read — Contents; write — Issues |
 | `ROUTINE_TOKEN_<PROJECT>` | vulnerability scan, to fire the project routine | API token of one routine; it can only start that routine |
 
@@ -311,8 +311,8 @@ GitHub documents [Issue write permissions](https://docs.github.com/en/rest/issue
 and [mentions in Inbox notifications](https://docs.github.com/en/rest/activity/notifications).
 Actual Inbox receipt must still be demonstrated; email is outside this contract.
 Worker workflow/heartbeat reads also use the job token via `--collect-worker`;
-`--collect-projects` uses the reader only for registered project state. This avoids
-requiring Actions read on the cross-repository PAT. Both snapshots must complete
+`--collect-projects` uses the reader only for registered project state; worker Actions
+are never read with the cross-repository PAT. Both snapshots must complete
 before reconciliation; neither a partial snapshot nor an API error permits recovery.
 
 PR coverage: same-repository open PRs (never forks) that are security PRs (label
@@ -320,7 +320,10 @@ PR coverage: same-repository open PRs (never forks) that are security PRs (label
 `renovate/…` or a routine fix-PR `claude/mw-<N>`. PRs from other owner branches are
 out of scope. A Renovate PR whose `renovate/stability-days` commit status is still
 `pending` is waiting for `minimumReleaseAge` and gets no alert; a failed status read
-fails collection. A green, mergeable PR stalled for 24 hours is `pr-awaiting-merge`.
+fails collection. PR CI is the latest Actions run per workflow and event on the head
+SHA: fine-grained PATs cannot read check runs, so the reader needs Actions read on
+project repos; without it collection fails closed. A green, mergeable PR stalled for
+24 hours is `pr-awaiting-merge`.
 
 Current activation state: **enabled** since 2026-12-03. Delivery was confirmed in
 GitHub Inbox on 2026-11-29 (`MAINTENANCE_ALERT_DELIVERY_CONFIRMED=true`). On
