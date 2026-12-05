@@ -50,7 +50,7 @@ SM-09. Never copy private repo names, source lists or evidence URLs to public do
 ## Manual Routine Transition To Main
 
 For an existing routine moving from acceptance configuration to the ordinary process,
-save the normal prompt from `app/ROUTINE.md` in the routine's settings. Remove fixed
+save the normal prompt `app/projects/<name>/prompt.txt` in the routine's settings. Remove fixed
 worker commits, temporary worker branch selection and old Issue/PR restrictions. Keep
 the existing repositories, Setup script and `MW_BASE_IMAGES`. Preserve the current
 trigger state and leave the disabled schedule off; schedule/API activation belongs
@@ -166,18 +166,18 @@ Suspected leak: revoke first (delete the PAT in GitHub settings, or **Revoke** i
    - CI must be successful for the exact default-branch commit in that verify workflow. Missing, failed, cancelled, skipped, queued, or stale runs block connection; rerun and inspect CI rather than weakening a gate.
    - First use a synthetic registry with fixtures. Then use `MW_REGISTRY=<private-empty-registry> app/bin/mw add <owner/repo> --name <name> --day <day> --dry-run`; this performs only REST reads and leaves labels/registry unchanged. Keep actual names and evidence in the private inventory, never these public docs.
 2. Run `app/bin/mw add <owner/repo>... --name <name> --day <mon…sun> [--context-repo <owner/repo>]`. If a repo is not ready, `mw` prints what is missing and changes nothing. Otherwise it creates labels, adds the project to `registry.json`, and opens an onboarding PR with `renovate.json`.
-3. Get the `registry.json` change onto `main` of `app/`: workflows read the registry from there. Merge the onboarding PR in the project repo.
+3. Create `app/projects/<name>/routine.json` (format: `app/ROUTINE.md` → Project settings folder) and run `app/bin/mw routine-config <name>`; the verify gate fails while a registry project has no folder. Get the `registry.json` change together with the folder onto `main` of `app/`: workflows read the registry from there. Merge the onboarding PR in the project repo.
    - Onboarding sets the project's weekday in `Europe/Madrid`, including lockfile maintenance, and disables automerge with final package rules: one by package name, one for lock file maintenance, which has no package name. After an explicit approval, removing those repository rules opts the project into the shared stable patch/minor automerge policy. The initial global pilot override was removed after live manual-merge acceptance; security-PR exclusions remain forced globally.
    - Existing Renovate configs block connection before any writes; migrate them explicitly rather than overwriting them. A failed onboarding leaves the registry unchanged but may leave labels/branches/PRs. Retry reuses only a matching onboarding branch whose diff adds just `renovate.json`; inspect other partial branches manually.
 4. Create the project routine by hand on `claude.ai/code/routines` or with `/schedule`; there is no API for it:
    - repositories: the project repos, the worker repo, and the project's workspace repo if it has one;
-   - schedule: weekly on the project's day; prompt and environment: from the `app/` docs;
+   - schedule: weekly on the project's day; prompt, Setup script and environment: `prompt.txt`, `setup.sh` and `routine.json` of `app/projects/<name>/`;
    - connectors: remove every connector the routine does not need, since all are included by default;
    - API trigger: web only, after the routine is saved: **Edit** → **Add another trigger** → **API** → **Generate token**. The token is shown once.
 5. Save the token: `gh secret set ROUTINE_TOKEN_<PROJECT>` in `app/`.
 6. Check that `app/bin/mw list` shows the project.
 
-Disconnecting: run `app/bin/mw remove <name>` and get the registry change onto `main`; delete the routine on `claude.ai/code/routines`; run `gh secret delete ROUTINE_TOKEN_<PROJECT>` in `app/`; remove `renovate.json` from the project repo through a PR.
+Disconnecting: run `app/bin/mw remove <name>`, delete `app/projects/<name>/` in the same commit, and get the change onto `main`; delete the routine on `claude.ai/code/routines`; run `gh secret delete ROUTINE_TOKEN_<PROJECT>` in `app/`; remove `renovate.json` from the project repo through a PR.
 
 ### Readiness Handoff
 
@@ -320,8 +320,9 @@ GitHub Inbox on 2026-11-29 (`MAINTENANCE_ALERT_DELIVERY_CONFIRMED=true`). On
 2026-12-03 the owner reviewed the dry-run incident list and approved
 `MAINTENANCE_ALERTS_ENABLED=true`; the manual reconcile and every scheduled run since
 succeeded. Private evidence retains run and Issue identities. Routine monitoring is
-not active until `MAINTENANCE_ROUTINE_SCHEDULES` is set; until then routines remain
-unknown/unmonitored.
+active since 2026-12-05: prompts from `app/projects/<name>/prompt.txt` are saved,
+each routine reported a start/finish heartbeat, and `MAINTENANCE_ROUTINE_SCHEDULES`
+lists every registry project, so no routine is unknown/unmonitored.
 Manual mode defaults to `dry-run`; `bin/mw maintenance-alerts --dry-run` also makes
 zero writes. An API failure blocks reconciliation rather than reporting recovery.
 
@@ -348,11 +349,14 @@ zero writes. An API failure blocks reconciliation rather than reporting recovery
    `MAINTENANCE_ALERTS_ENABLED=true`. Live manual reconciliation also requires
    delivery confirmation; the one isolated acceptance incident is its only bypass.
 
-Routine monitoring is separate from alert delivery. Save the new `app/ROUTINE.md`
-prompt in each existing routine, confirm start/finish heartbeat events in its
-private worker health Issue, and record the actual owner-confirmed schedule in
-non-secret Actions variable `MAINTENANCE_ROUTINE_SCHEDULES`. Its shape, using a
-synthetic project, is:
+Routine monitoring is separate from alert delivery. Save `app/projects/<name>/prompt.txt`
+in each existing routine, confirm start/finish heartbeat events in its
+private worker health Issue, set `schedule` in its `routine.json` (`expected_at` is the
+actual owner-confirmed anchor) and store the output of
+`app/bin/mw routine-config --schedules` in the non-secret Actions variable
+`MAINTENANCE_ROUTINE_SCHEDULES`
+(`gh variable set MAINTENANCE_ROUTINE_SCHEDULES --body "$(app/bin/mw routine-config --schedules)"`
+in `app/`). Its shape, using a synthetic project, is:
 
 ```json
 {"example":{"enabled":true,"owner_confirmed":true,"prompt_applied":true,"expected_at":"2026-12-07T08:00:00Z"}}
