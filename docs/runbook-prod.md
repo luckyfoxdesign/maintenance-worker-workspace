@@ -307,21 +307,38 @@ Then switch the project routines off on `claude.ai/code/routines`. Resume with `
 - Routine runs are listed on the routine page. A green run only means the session had no infrastructure error; open it to see what Claude did.
 - If the claude.ai GitHub connection expires, routines skip runs for up to 72 hours and then turn off. Reconnect GitHub and switch them back on.
 
-## Maintenance notifications in GitHub
+## Maintenance notifications in Telegram
 
 `maintenance-alerts.yml` collects registered repository state with the existing
-worker reader (`RENOVATE_TOKEN`), then reconciles incident Issues using only the
-worker Actions job token (Contents read, Actions read, Issues write). It never
-checks out project PRs, reads CI logs, changes automerge policy or creates routines.
-Incident content is generated from validated identifiers and fixed reason codes;
-source Issue/PR text is treated only as data and is never copied into mentions.
-GitHub documents [Issue write permissions](https://docs.github.com/en/rest/issues/issues)
-and [mentions in Inbox notifications](https://docs.github.com/en/rest/activity/notifications).
-Actual Inbox receipt must still be demonstrated; email is outside this contract.
+worker reader (`RENOVATE_TOKEN`), sends each new incident, reason change and recovery
+to a Telegram group, then records it in worker incident Issues using only the
+worker Actions job token (Contents read, Actions read, Issues write). The Issues are
+silent deduplication state: they carry no @mentions. It never checks out project
+PRs, reads CI logs, changes automerge policy or creates routines.
+Messages are plain text built from validated identifiers, fixed reason codes, a
+source link and a fixed next step; source Issue/PR text is never copied.
+The message goes out before the GitHub write it announces: a failed send writes
+nothing and the next run retries, so a message may repeat but is never lost.
+Recovery messages are silent (`disable_notification`).
 Worker workflow/heartbeat reads also use the job token via `--collect-worker`;
 `--collect-projects` uses the reader only for registered project state; worker Actions
 are never read with the cross-repository PAT. Both snapshots must complete
 before reconciliation; neither a partial snapshot nor an API error permits recovery.
+
+Routing: the group has topics (forum mode), one per registry project plus `worker`.
+Project incidents go to the topic of the project that registers the repo; a routine
+incident goes to its project; failed worker workflows and the delivery test go to
+`worker`.
+
+| Setting | Kind | Value |
+|---|---|---|
+| `TELEGRAM_BOT_TOKEN` | Actions secret | token from @BotFather; passed only to the reconcile step, read by curl from stdin |
+| `TELEGRAM_CHAT_ID` | Actions variable | group id, `-100…` |
+| `TELEGRAM_TOPICS` | Actions variable | JSON `{"<project>":<thread id>,…,"worker":<thread id>}` |
+
+Missing token, chat or a topic for any registry project or `worker` stops reconcile
+before its first write. Topic `1` is the General topic, which the Bot API rejects as
+`message_thread_id`; every project needs its own topic.
 
 PR coverage: same-repository open PRs (never forks) that are security PRs (label
 `security` or closing a security Issue) or come from a worker branch — Renovate
@@ -333,39 +350,40 @@ SHA: fine-grained PATs cannot read check runs, so the reader needs Actions read 
 project repos; without it collection fails closed. A green, mergeable PR stalled for
 24 hours is `pr-awaiting-merge`.
 
-Current activation state: **enabled** since 2026-12-03. Delivery was confirmed in
-GitHub Inbox on 2026-11-29 (`MAINTENANCE_ALERT_DELIVERY_CONFIRMED=true`). On
-2026-12-03 the owner reviewed the dry-run incident list and approved
-`MAINTENANCE_ALERTS_ENABLED=true`; the manual reconcile and every scheduled run since
-succeeded. Private evidence retains run and Issue identities. Routine monitoring is
-active since 2026-12-05: prompts from `app/projects/<name>/prompt.txt` are saved,
-each routine reported a start/finish heartbeat, and `MAINTENANCE_ROUTINE_SCHEDULES`
-lists every registry project, so no routine is unknown/unmonitored.
-Manual mode defaults to `dry-run`; `bin/mw maintenance-alerts --dry-run` also makes
-zero writes. An API failure blocks reconciliation rather than reporting recovery.
+Current activation state: Telegram delivery replaces GitHub mentions since 2026-12-05.
+`MAINTENANCE_ALERTS_ENABLED=true` since 2026-12-03; `MAINTENANCE_ALERT_DELIVERY_CONFIRMED`
+is reset to `false` until the owner confirms the Telegram delivery test. Routine
+monitoring is active since 2026-12-05: prompts from `app/projects/<name>/prompt.txt`
+are saved, each routine reported a start/finish heartbeat, and
+`MAINTENANCE_ROUTINE_SCHEDULES` lists every registry project, so no routine is
+unknown/unmonitored. Private evidence retains run and Issue identities.
+Manual mode defaults to `dry-run`; `bin/mw maintenance-alerts --dry-run` makes
+zero writes and zero sends. An API failure blocks reconciliation rather than reporting recovery.
 
-1. Publish the verified worker change under the normal pre-deploy procedure.
-   Set non-secret Actions variable `MAINTENANCE_ALERT_RECIPIENT` to one GitHub login.
-   Confirm that login has private-worker access. Keep both activation gates off.
-2. Run **Maintenance alerts → dry-run**. Check the selected registered incidents;
-   disabled scan/automerge schedules are excluded. A PR gets an alert after 24 hours
-   without head/CI progress; a lease after six hours. Young pending work and an empty
-   queue are normal. Needs-human uses the latest label-event identity; workflow
-   attempts and PR heads get separate keys. Repeated reasons do not repeat mentions.
-3. Run **delivery-test** once. The acceptance Issue must be authored by
-   `github-actions[bot]` and mention the configured recipient. Preserve run ID,
-   Issue ID and bot identity in private worker evidence. Ask the recipient to
-   confirm receipt in GitHub Inbox; a self-authored Issue is not delivery evidence.
-4. Repeat **delivery-test**: no additional mention. Run **test-recovery**: one
-   recovery comment and closure, without another mention. This mode touches only
-   the selected acceptance incident. A recovered test identity is never used for
-   a second ping. If the owner explicitly approves another test after changing
-   personal notification settings, use a new `test-id` such as `test-inbox-2`;
-   keep that identity for repeat/recovery checks and retain the original history.
-5. Record the owner's Inbox confirmation in private evidence before setting
-   `MAINTENANCE_ALERT_DELIVERY_CONFIRMED=true`. Only then optionally set
-   `MAINTENANCE_ALERTS_ENABLED=true`. Live manual reconciliation also requires
-   delivery confirmation; the one isolated acceptance incident is its only bypass.
+1. Create the bot in @BotFather (`/newbot`), a group with Topics enabled, one topic per
+   registry project and one named `worker`; add the bot as an administrator that can
+   post. Take ids from **Copy Topic Link**: `https://t.me/c/<N>/<thread>` gives chat
+   `-100<N>` and the topic's thread id. Store them in `app/`:
+   `gh secret set TELEGRAM_BOT_TOKEN` (paste at the prompt, never in chat),
+   `gh variable set TELEGRAM_CHAT_ID --body '<id>'`,
+   `gh variable set TELEGRAM_TOPICS --body '<json>'`.
+2. Set `MAINTENANCE_ALERT_DELIVERY_CONFIRMED=false`, then publish the verified worker
+   change under the normal pre-deploy procedure.
+3. Run **Maintenance alerts → dry-run**. Each incident prints
+   `dry-run: telegram <topic> <state>`; check the selection and topics. A PR gets an
+   alert after 24 hours without head/CI progress; a lease after six hours.
+4. Run **delivery-test** once: one message arrives in topic `worker`. Ask the owner to
+   confirm receipt and record it in private evidence. Repeat **delivery-test**: no
+   new message. Run **test-recovery**: one silent recovery message and closure.
+   A recovered test identity is never reused; an explicitly approved extra test uses
+   a new `test-id`.
+5. Set `MAINTENANCE_ALERT_DELIVERY_CONFIRMED=true`. The next scheduled reconcile
+   sends one message per open incident that has no record yet, into its topic.
+   Delete the unused `MAINTENANCE_ALERT_RECIPIENT` variable.
+   One-time migration (2026-12-05): incidents opened before Telegram delivery were
+   announced only by GitHub mentions. Rewrite the first line of each open one from
+   `<!-- mw:alert ` to `<!-- mw:legacy-alert ` and close it; the next reconcile no
+   longer matches it, opens a fresh incident and sends its message.
 
 Routine monitoring is separate from alert delivery. Save `app/projects/<name>/prompt.txt`
 in each existing routine, confirm start/finish heartbeat events in its
