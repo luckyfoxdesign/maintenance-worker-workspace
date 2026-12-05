@@ -3,7 +3,6 @@
 # Code → Tasks Index
 
 ### app/.github/workflows/
-- blocked · 26-11-26-app-server-maintenance-pilot-activation — «SM-06d — Сквозная приёмка и включение обслуживания одного пилота»
 - todo · 03-12-26-app-08-goal-acceptance — «Приёмка основной цели на подключённых проектах»
 
 ### app/.github/workflows/security-scan.yml
@@ -12,48 +11,26 @@
 ### app/ROUTINE.md
 - todo · 03-12-26-app-04c-routine-vuelta-toolchain-adoption — «Принять vuelta без forced pull: package Issue в routine доходит до fix-PR»
 
-### app/SECURITY-SCAN.md
-- blocked · 29-11-26-app-13-security-deployment-evidence — «Показывать отдельно исправление в коде и подтверждение исправления на сервере»
-
 ### app/bin/mw
-- blocked · 26-11-26-app-server-maintenance-pilot-activation — «SM-06d — Сквозная приёмка и включение обслуживания одного пилота»
-- blocked · 27-11-26-app-09-publish-relative-summary-path — «`mw publish --summary` с относительным путём из подкаталога»
-- blocked · 29-11-26-app-13-security-deployment-evidence — «Показывать отдельно исправление в коде и подтверждение исправления на сервере»
-- blocked · 30-11-26-app-10-security-scan-bun-targets — «Сканирование Bun-проектов: зависимости из `bun.lock` и база `oven/bun`»
 - todo · 03-12-26-app-04c-routine-vuelta-toolchain-adoption — «Принять vuelta без forced pull: package Issue в routine доходит до fix-PR»
 - todo · 03-12-26-app-08-goal-acceptance — «Приёмка основной цели на подключённых проектах»
-- todo · 05-12-26-app-status-jq-argv-too-long — «`mw status` passes Issue and PR lists through argv to jq»
-- wip · 30-11-26-app-publish-failed-unsafe-target — «Allow failed publication to release an unsafe-target claim»
-
-### app/registry.json
-- blocked · 27-11-26-app-11-server-maintenance-connect-stateless-fleet — «Подключить все stateless-проекты из инвентаря traefik-apps»
-- blocked · 27-11-26-app-12-server-maintenance-connect-stateful-fleet — «Подключить все stateful-проекты из инвентаря traefik-apps»
+- todo · 05-12-26-app-mw-ci-check-pat-check-runs — «`mw` ci_check читает check runs: проверить токен routine, при 403 перейти на Actions runs»
 
 ### app/renovate/default.json
 - todo · 03-12-26-app-03c-image-base-update-live-check — «Живая проверка: новый digest базового образа закрывает image Issue»
 
-### app/scripts/security-report.jq
-- blocked · 29-11-26-app-13-security-deployment-evidence — «Показывать отдельно исправление в коде и подтверждение исправления на сервере»
-- blocked · 30-11-26-app-10-security-scan-bun-targets — «Сканирование Bun-проектов: зависимости из `bun.lock` и база `oven/bun`»
-
-### app/scripts/security-scan.sh
-- blocked · 29-11-26-app-13-security-deployment-evidence — «Показывать отдельно исправление в коде и подтверждение исправления на сервере»
+### app/scripts/security-automerge.sh
+- wip · 05-12-26-app-security-automerge-check-runs-pat — «Security automerge молча пропускает PR: fine-grained PAT не читает check runs»
 
 ### app/scripts/security-sync.sh
 - todo · 03-12-26-app-03c-image-base-update-live-check — «Живая проверка: новый digest базового образа закрывает image Issue»
-- wip · 30-11-26-app-security-sync-dry-run-pipe — «Security sync dry-run exits on an existing Issue update»
 
 ### app/src/...
 - todo · 00-00-00-app-example-task — «Example Task»
 
 ### app/test/mw.bats
-- blocked · 27-11-26-app-09-publish-relative-summary-path — «`mw publish --summary` с относительным путём из подкаталога»
-- todo · 05-12-26-app-status-jq-argv-too-long — «`mw status` passes Issue and PR lists through argv to jq»
-- wip · 30-11-26-app-publish-failed-unsafe-target — «Allow failed publication to release an unsafe-target claim»
+- todo · 05-12-26-app-mw-ci-check-pat-check-runs — «`mw` ci_check читает check runs: проверить токен routine, при 403 перейти на Actions runs»
 
-### app/test/security-targets.bats
-- blocked · 30-11-26-app-10-security-scan-bun-targets — «Сканирование Bun-проектов: зависимости из `bun.lock` и база `oven/bun`»
-
-### app/test/security.bats
-- wip · 30-11-26-app-security-sync-dry-run-pipe — «Security sync dry-run exits on an existing Issue update»
+### app/test/security-automerge.bats
+- wip · 05-12-26-app-security-automerge-check-runs-pat — «Security automerge молча пропускает PR: fine-grained PAT не читает check runs»
 

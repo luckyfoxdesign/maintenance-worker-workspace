@@ -86,7 +86,7 @@ def build_index() -> Tuple[Dict[str, List[Entry]], int, int]:
         if not scan_dir.exists():
             continue
         for md in sorted(scan_dir.rglob("*.md")):
-            if md.name in SKIP_NAMES:
+            if md.name in SKIP_NAMES or "frozen" in md.parts:
                 continue
             text = md.read_text(encoding="utf-8")
             fm = extract_frontmatter(text)

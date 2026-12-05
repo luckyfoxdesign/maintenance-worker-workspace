@@ -2,7 +2,7 @@
 
 `docs/` is workspace-level product documentation for all repos. Code repos (`app/`, `landing/`, `nginx`) do not keep their own product backlog.
 
-`docs/wip/` is local and gitignored.
+`docs/wip/` is local and gitignored. `docs/backlog/frozen/` is local too; only its `README.md` is tracked.
 
 ## Layout
 
@@ -11,7 +11,8 @@ docs/
 ├── wip/                  # active local tasks
 ├── backlog/
 │   ├── todo/             # ready tasks
-│   └── bugs/             # bug reports before implementation
+│   ├── bugs/             # bug reports before implementation
+│   └── frozen/           # off-goal tasks, local; README.md lists why
 ├── ideas/                # raw ideas
 ├── done/
 │   ├── long/             # full completed task records
@@ -146,8 +147,9 @@ After a review pass, findings that are not blocking go to their folder rather th
 3. Keep raw ideas in `docs/ideas/`.
 4. When work starts, move the file to `docs/wip/` and preserve the filename.
 5. Keep `docs/wip/` small: only active work.
-6. If a task is split, use suffixes in the slug: `...-a-models.md`, `...-b-api.md`.
-7. When complete:
+6. `todo/` holds only work that moves the goal (`docs/product/architecture/maintenance-worker.md` → «Цель»). Move other tasks to `docs/backlog/frozen/` and add one line to its `README.md`: slug, why frozen, when to return. Return a task by moving it back to `todo/`.
+7. If a task is split, use suffixes in the slug: `...-a-models.md`, `...-b-api.md`.
+8. When complete:
    - create `docs/done/long/<filename>`;
    - create `docs/done/short/<filename>`;
    - link the two files;

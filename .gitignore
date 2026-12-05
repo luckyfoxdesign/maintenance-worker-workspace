@@ -5,6 +5,10 @@
 # Локальная активная работа
 docs/wip/
 
+# Замороженные задачи: локально, в git только индекс с причинами
+docs/backlog/frozen/*
+!docs/backlog/frozen/README.md
+
 # macOS / IDE
 .DS_Store
 .zed/
