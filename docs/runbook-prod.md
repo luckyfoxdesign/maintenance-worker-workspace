@@ -315,13 +315,13 @@ Worker workflow/heartbeat reads also use the job token via `--collect-worker`;
 requiring Actions read on the cross-repository PAT. Both snapshots must complete
 before reconciliation; neither a partial snapshot nor an API error permits recovery.
 
-Current activation state: **delivery confirmed, schedule disabled**. The first
-bot-authored test reached email; after enabling personal On GitHub notifications,
-the owner approved a second test and confirmed it in GitHub Inbox. Both incidents'
-repeat and recovery checks passed without another mention. Private evidence retains run
-and Issue identities. `MAINTENANCE_ALERT_DELIVERY_CONFIRMED=true` records receipt;
-`MAINTENANCE_ALERTS_ENABLED=false` keeps the schedule off as requested. No cloud
-prompt or routine schedule was applied; those routines remain unknown/unmonitored.
+Current activation state: **enabled** since 2026-12-03. Delivery was confirmed in
+GitHub Inbox on 2026-11-29 (`MAINTENANCE_ALERT_DELIVERY_CONFIRMED=true`). On
+2026-12-03 the owner reviewed the dry-run incident list and approved
+`MAINTENANCE_ALERTS_ENABLED=true`; the manual reconcile and every scheduled run since
+succeeded. Private evidence retains run and Issue identities. Routine monitoring is
+not active until `MAINTENANCE_ROUTINE_SCHEDULES` is set; until then routines remain
+unknown/unmonitored.
 Manual mode defaults to `dry-run`; `bin/mw maintenance-alerts --dry-run` also makes
 zero writes. An API failure blocks reconciliation rather than reporting recovery.
 
