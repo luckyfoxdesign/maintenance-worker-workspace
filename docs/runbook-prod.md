@@ -132,11 +132,11 @@ Worker tokens live only in GitHub Actions secrets of `app/`: never in git, `.env
 
 | Secret | Used by | Token and access |
 |---|---|---|
-| `RENOVATE_TOKEN` | Renovate workflow | fine-grained PAT for the worker and connected repos: write — Contents, Pull requests, Issues, Workflows, Commit statuses; read — Actions (Maintenance alerts and Security PR automerge read PR head CI runs). For the pilot, select only the worker and pilot repositories. Checks is not a fine-grained PAT permission. |
+| `RENOVATE_TOKEN` | Renovate workflow, Maintenance alerts, Security PR automerge | classic PAT with scopes `repo` and `workflow`. A fine-grained PAT cannot read check runs: Renovate then sees every PR in a private repo as pending and never automerges, without an error. The classic token sees all repositories of the owner. |
 | `SECURITY_TOKEN` | vulnerability scan | fine-grained PAT: read — Contents; write — Issues |
 | `ROUTINE_TOKEN_<PROJECT>` | vulnerability scan, to fire the project routine | API token of one routine; it can only start that routine |
 
-The [Renovate fine-grained token instructions](https://docs.renovatebot.com/modules/platform/github/#running-using-a-fine-grained-token) list Commit statuses as read/write; Checks belongs to their separate GitHub App permission list. Security alerts are disabled by this worker's policy.
+Renovate reads check runs to decide automerge; on 403 it logs only at debug level and treats the branch as pending ([`getBranchStatus`](https://github.com/renovatebot/renovate/blob/45.1.0/lib/modules/platform/github/index.ts)). Hence the classic PAT. Security alerts are disabled by this worker's policy.
 
 ```bash
 cd app
@@ -147,7 +147,7 @@ gh secret list                     # names and update dates, never values
 
 Give each PAT an expiration date and rotate `RENOVATE_TOKEN` and `SECURITY_TOKEN` before it:
 
-1. Create a new fine-grained PAT with the same repository access and permissions.
+1. Create a new token of the same kind: classic PAT with `repo` and `workflow` for `RENOVATE_TOKEN`, fine-grained PAT with the same repository access and permissions for `SECURITY_TOKEN`.
 2. In `app/`, run `gh secret set <NAME>` and paste the value at the prompt; `gh` does not echo it.
 3. Run the workflow that uses it manually (Renovate in dry-run) and check the run: `gh run list --workflow <file> --limit 3`.
 4. Delete the old token in GitHub settings.
