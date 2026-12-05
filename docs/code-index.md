@@ -32,9 +32,6 @@
 ### app/renovate/default.json
 - todo · 03-12-26-app-03c-image-base-update-live-check — «Живая проверка: новый digest базового образа закрывает image Issue»
 
-### app/scripts/maintenance-alerts.sh
-- todo · 03-12-26-app-07-alerts-pr-awaiting-human — «Alerts о PR Renovate и fix-PR, которые ждут человека»
-
 ### app/scripts/security-report.jq
 - blocked · 29-11-26-app-13-security-deployment-evidence — «Показывать отдельно исправление в коде и подтверждение исправления на сервере»
 - blocked · 30-11-26-app-10-security-scan-bun-targets — «Сканирование Bun-проектов: зависимости из `bun.lock` и база `oven/bun`»
@@ -48,9 +45,6 @@
 
 ### app/src/...
 - todo · 00-00-00-app-example-task — «Example Task»
-
-### app/test/maintenance-alerts.bats
-- todo · 03-12-26-app-07-alerts-pr-awaiting-human — «Alerts о PR Renovate и fix-PR, которые ждут человека»
 
 ### app/test/mw.bats
 - blocked · 27-11-26-app-09-publish-relative-summary-path — «`mw publish --summary` с относительным путём из подкаталога»
