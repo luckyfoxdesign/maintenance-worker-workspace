@@ -1,6 +1,6 @@
 ---
-type: task
-status: todo
+type: done_long
+status: done
 project: app
 created: 2026-12-03
 area:
@@ -16,10 +16,15 @@ related_docs:
   - docs/runbook-prod.md
 ---
 
+**Commits:**
+- app `dd873d6` — "Maintenance alerts schedule enabled on worker main"
+- workspace `5684e2f` — "docs: record maintenance alerts activation state"
+
+
 # Включить Maintenance alerts и мониторинг routines
 
-**Status:** todo — шаги 1–2 выполнены 2026-12-03; промпты и heartbeat routines перенесены в задачу 06
-**Last checked:** 2026-12-03
+**Status:** done
+**Last checked:** 2026-12-05
 
 ## Goal
 
@@ -89,12 +94,12 @@ gh run list -R luckyfoxdesign/maintenance-worker-app --workflow maintenance-aler
 
 ## Done When
 
-- [ ] Dry-run выполнен, владелец просмотрел инциденты (evidence в приватном worker-репо).
-- [ ] Плановый запуск `Maintenance alerts` — `success`.
-- [ ] Команды из `Verification` проходят.
-- [ ] Нет подтверждённых `blocker`/`high` из одного прохода `/review-task`.
-- [ ] Дифф в пределах `Change Budget`.
-- [ ] Ревью проходило не больше одного раза.
+- [x] Dry-run выполнен, владелец просмотрел инциденты (evidence в приватном worker-репо).
+- [x] Плановый запуск `Maintenance alerts` — `success`.
+- [x] Команды из `Verification` проходят.
+- [x] Нет подтверждённых `blocker`/`high` из одного прохода `/review-task`.
+- [x] Дифф в пределах `Change Budget`.
+- [x] Ревью проходило не больше одного раза.
 
 ## Stop Conditions
 
@@ -108,3 +113,23 @@ gh run list -R luckyfoxdesign/maintenance-worker-app --workflow maintenance-aler
 - `docs/runbook-prod.md`, «Maintenance alerts» и мониторинг routines.
 - `03-12-26-app-routine-queue-priority` — меняет `ROUTINE.md`; если она сделана раньше,
   в шаге 3 сохраняется уже новый промпт.
+
+## Verification Evidence
+
+- Dry-run 2026-12-03: 12 инцидентов `needs-human` в одном репо (11 по образу, 1 по сбою
+  базы Trivy), зависших PR нет; владелец просмотрел список и разрешил включение. Ручной
+  live reconcile (`workflow_dispatch`, `success`) создал 12 incident Issues. ID прогонов и
+  Issues — в приватном evidence `docs/wip/03-12-26-app-01-maintenance-alerts-activation-evidence.json`
+  (gitignored, как у `29-11-26-app-maintenance-github-notifications`).
+- `gh run list ... --workflow maintenance-alerts.yml`: пять плановых запусков подряд
+  2026-12-03…2026-12-05 — `schedule`/`success`, ни одного `skipped`.
+- `gh variable list`: `MAINTENANCE_ALERTS_ENABLED=true`,
+  `MAINTENANCE_ALERT_DELIVERY_CONFIRMED=true`.
+- `bash app/scripts/verify.sh` (2026-12-05, app `87353bf`) → `OK: all configured gates passed`.
+- Ревью: один проход, `NO_BLOCKING_FINDINGS`.
+- Дифф: 0 файлов кода, 1 doc-файл (`docs/runbook-prod.md`, абзац «Current activation
+  state»), workspace `5684e2f`.
+- Не входило и осталось в задаче 06: промпты routines, heartbeat и
+  `MAINTENANCE_ROUTINE_SCHEDULES`; до неё routines в alerts — `unknown/unmonitored`.
+
+[Short summary](../short/03-12-26-app-01-maintenance-alerts-activation.md)
