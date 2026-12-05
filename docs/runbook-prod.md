@@ -132,7 +132,7 @@ Worker tokens live only in GitHub Actions secrets of `app/`: never in git, `.env
 
 | Secret | Used by | Token and access |
 |---|---|---|
-| `RENOVATE_TOKEN` | Renovate workflow | fine-grained PAT for the worker and connected repos: write — Contents, Pull requests, Issues, Workflows, Commit statuses; read — Actions (Maintenance alerts read PR head CI runs). For the pilot, select only the worker and pilot repositories. Checks is not a fine-grained PAT permission. |
+| `RENOVATE_TOKEN` | Renovate workflow | fine-grained PAT for the worker and connected repos: write — Contents, Pull requests, Issues, Workflows, Commit statuses; read — Actions (Maintenance alerts and Security PR automerge read PR head CI runs). For the pilot, select only the worker and pilot repositories. Checks is not a fine-grained PAT permission. |
 | `SECURITY_TOKEN` | vulnerability scan | fine-grained PAT: read — Contents; write — Issues |
 | `ROUTINE_TOKEN_<PROJECT>` | vulnerability scan, to fire the project routine | API token of one routine; it can only start that routine |
 
@@ -208,6 +208,14 @@ Absent entries preserve `verified`: all existing security eligibility and CI gat
 still apply, including configured required workflows. `manual` blocks every
 automatic security merge. Changing a live repo mode requires an explicit owner
 choice; introducing this configuration alone does not change existing modes.
+
+CI gate (every mode): all Actions runs on the exact PR head SHA must be
+`completed`/`success` (no runs counts as missing), and the latest commit status of
+every context must be `success`. The reader is `RENOVATE_TOKEN`, which needs Actions
+read on project repos: fine-grained PATs cannot read check runs or suites. Checks
+from other GitHub Apps are covered only through `mergeable_state == "clean"`.
+Non-green CI skips with `reason=ci_incomplete`. A failed, malformed or truncated
+read is `reason=ci_unreadable` and fails the run, so the workflow alert fires.
 
 `dependencies-only` classifies exact base/head trees, every compare commit page
 and the complete changed-file list without checkout, install or code execution.
