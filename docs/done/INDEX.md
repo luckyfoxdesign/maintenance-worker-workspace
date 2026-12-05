@@ -5,6 +5,7 @@
 - 2026-12-05 · [Включить Maintenance alerts и мониторинг routines](short/03-12-26-app-01-maintenance-alerts-activation.md)
 - 2026-12-05 · [Своя папка настроек для каждого подключённого проекта и новые промпты routines](short/03-12-26-app-06-project-settings-folders.md)
 - 2026-12-05 · [Alerts о PR Renovate и fix-PR, которые ждут человека](short/03-12-26-app-07-alerts-pr-awaiting-human.md)
+- 2026-12-05 · [Напоминания Maintenance alerts в Telegram, по темам проектов](short/05-12-26-app-07b-alerts-telegram-delivery.md)
 - 2026-12-05 · [`mw scan` passes PR lists through argv: jq "Argument list too long", scan still exits 0](short/05-12-26-app-scan-jq-argv-too-long.md)
 - 2026-12-04 · [`vuelta fix` в облачной routine: причина `package_environment_unavailable` вынесена в vuelta](short/03-12-26-app-04b-routine-vuelta-fix-environment.md)
 - 2026-12-04 · [Automerge npm lock file maintenance при зелёном CI](short/03-12-26-app-05-renovate-lockfile-automerge.md)
