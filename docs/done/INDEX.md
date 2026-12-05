@@ -2,6 +2,7 @@
 # Done index
 
 ## app
+- 2026-12-05 · [`mw scan` passes PR lists through argv: jq "Argument list too long", scan still exits 0](short/05-12-26-app-scan-jq-argv-too-long.md)
 - 2026-12-04 · [`vuelta fix` в облачной routine: причина `package_environment_unavailable` вынесена в vuelta](short/03-12-26-app-04b-routine-vuelta-fix-environment.md)
 - 2026-12-04 · [Automerge npm lock file maintenance при зелёном CI](short/03-12-26-app-05-renovate-lockfile-automerge.md)
 - 2026-12-03 · [Один security Issue на образ вместо Issue на каждую пару CVE × пакет](short/03-12-26-app-02-security-group-image-findings.md)
