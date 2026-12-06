@@ -3,6 +3,7 @@
 
 ## app
 - 2026-12-06 · [`mw` ci_check читает check runs: проверить токен routine, при 403 перейти на Actions runs](short/05-12-26-app-mw-ci-check-pat-check-runs.md)
+- 2026-12-06 · [Security automerge молча пропускает PR: fine-grained PAT не читает check runs](short/05-12-26-app-security-automerge-check-runs-pat.md)
 - 2026-12-06 · [Verify проекта в sandbox routine: Alpine apk в стадии, закреплённой по digest](short/06-12-26-app-04d-routine-project-verify-alpine-apk.md)
 - 2026-12-05 · [Включить Maintenance alerts и мониторинг routines](short/03-12-26-app-01-maintenance-alerts-activation.md)
 - 2026-12-05 · [Своя папка настроек для каждого подключённого проекта и новые промпты routines](short/03-12-26-app-06-project-settings-folders.md)

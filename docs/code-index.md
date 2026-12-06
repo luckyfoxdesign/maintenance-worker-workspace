@@ -23,15 +23,9 @@
 ### app/renovate/default.json
 - todo · 03-12-26-app-03c-image-base-update-live-check — «Живая проверка: новый digest базового образа закрывает image Issue»
 
-### app/scripts/security-automerge.sh
-- wip · 05-12-26-app-security-automerge-check-runs-pat — «Security automerge молча пропускает PR: fine-grained PAT не читает check runs»
-
 ### app/scripts/security-sync.sh
 - todo · 03-12-26-app-03c-image-base-update-live-check — «Живая проверка: новый digest базового образа закрывает image Issue»
 
 ### app/src/...
 - todo · 00-00-00-app-example-task — «Example Task»
-
-### app/test/security-automerge.bats
-- wip · 05-12-26-app-security-automerge-check-runs-pat — «Security automerge молча пропускает PR: fine-grained PAT не читает check runs»
 
