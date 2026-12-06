@@ -2,6 +2,9 @@
 
 # Code → Tasks Index
 
+### app/.claude/skills/fix-dependency/SKILL.md
+- todo · 06-12-26-app-04e-routine-requeue-existing-draft-branch — «Requeue Issue с существующей draft-веткой `claude/mw-<n>` доходит до публикации»
+
 ### app/.github/workflows/
 - todo · 03-12-26-app-08-goal-acceptance — «Приёмка основной цели на подключённых проектах»
 
@@ -10,10 +13,12 @@
 
 ### app/ROUTINE.md
 - todo · 03-12-26-app-04c-routine-vuelta-toolchain-adoption — «Принять vuelta без forced pull: package Issue в routine доходит до fix-PR»
+- todo · 06-12-26-app-04e-routine-requeue-existing-draft-branch — «Requeue Issue с существующей draft-веткой `claude/mw-<n>` доходит до публикации»
 
 ### app/bin/mw
 - todo · 03-12-26-app-04c-routine-vuelta-toolchain-adoption — «Принять vuelta без forced pull: package Issue в routine доходит до fix-PR»
 - todo · 03-12-26-app-08-goal-acceptance — «Приёмка основной цели на подключённых проектах»
+- todo · 06-12-26-app-04e-routine-requeue-existing-draft-branch — «Requeue Issue с существующей draft-веткой `claude/mw-<n>` доходит до публикации»
 
 ### app/renovate/default.json
 - todo · 03-12-26-app-03c-image-base-update-live-check — «Живая проверка: новый digest базового образа закрывает image Issue»
