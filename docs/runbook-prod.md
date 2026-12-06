@@ -263,8 +263,12 @@ The merger requires an open security Issue in fix-proposed, matching same-repo
 worker PR, successful check runs, GitHub Actions suites and latest commit statuses
 on that SHA. Missing, pending, skipped, cancelled and failed results block merge.
 Application-code fixes and security major updates qualify under the same gates.
-The PR must contain the current default-branch commit; an outdated branch waits
-for an update and fresh publication. Head/base and eligibility are re-read before
+The PR must contain the current default-branch commit. For a branch diverged
+from it, the merger calls GitHub update-branch with the expected head SHA (dry-run
+only reports it); a 422 conflict is logged as `update_conflict` and the PR waits
+for a human. A later run merges the new head once its CI is green: it keeps the
+publication proof only when every commit above the published SHA is a GitHub-signed
+two-parent merge whose second parent is already in the default branch. Head/base and eligibility are re-read before
 the merge, which supplies the expected head SHA. Branch rules remain effective;
 without strict branch protection, a base advance after the final read remains a
 narrow race window. Issues are closed by GitHub's `Fixes #N` merge behavior; the
@@ -276,7 +280,7 @@ select a registered project. After the first successful dry-run on worker main,
 enable `SECURITY_AUTOMERGE_ENABLED=true`; scheduled runs are then live. Old PRs without publication
 proof are skipped; re-run `mw publish --summary <file>` with the security Issue
 reference from their checkout to obtain fresh guard/rescan evidence. An already
-proposed security Issue can be republished without changing its labels. A new PR commit invalidates
+proposed security Issue can be republished without changing its labels. Any other new PR commit invalidates
 the old proof. Do not hand-edit publication markers.
 
 Disable only this automation with `gh workflow disable security-automerge.yml`
