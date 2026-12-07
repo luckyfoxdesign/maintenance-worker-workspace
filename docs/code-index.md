@@ -37,12 +37,6 @@
 ### app/test/security-automerge.bats
 - todo · 07-12-26-app-04g-security-automerge-follow-pending — «Security automerge доводит пачку fix-PR до конца за один запуск»
 
-### vuelta/AGENTS.md
-- todo · 07-12-26-workspace-vuelta-workspace-merge — «Перенос воркспейса vuelta в maintenance-worker-workspace»
-
-### vuelta/CLAUDE.md
-- todo · 07-12-26-workspace-vuelta-workspace-merge — «Перенос воркспейса vuelta в maintenance-worker-workspace»
-
 ### vuelta/PROJECT_MAP.md
 - done · 16-07-26-vuelta-pin-lint-image-digest — «Pin Lint Image Digest»
 
@@ -218,9 +212,6 @@
 
 ### vuelta/scanner-images/python-pip-tools.Dockerfile
 - done · 17-07-26-vuelta-node-bun-and-pip-tools-scan-gaps — «Fix node/bun and python/pip-tools scan gaps»
-
-### vuelta/scripts/verify.sh
-- todo · 07-12-26-workspace-vuelta-workspace-merge — «Перенос воркспейса vuelta в maintenance-worker-workspace»
 
 ### vuelta/testdata/fixtures/
 - done · 13-07-26-vuelta-fix-compose-policy-boundaries — «Закрыть обходы Compose policy за пределы sandbox»

@@ -156,6 +156,7 @@
 - 2026-07-13 · [vuelta — часть I: локальный bootstrap, сборка и runbook](short/13-07-26-vuelta-init-i-local-bootstrap.md)
 
 ## workspace
+- 2026-12-08 · [Перенос воркспейса vuelta в maintenance-worker-workspace](short/07-12-26-workspace-vuelta-workspace-merge.md)
 - 2026-10-03 · [Настроить workspace под maintenance-worker](short/03-10-26-workspace-01-project-setup.md)
 - 2026-08-26 · [Git Branch Per Task](short/20-08-26-workspace-git-branch-per-task.md)
 - 2026-08-13 · [Give The Workspace Its Own Executable Gate](short/07-08-26-workspace-verify-gate.md)
