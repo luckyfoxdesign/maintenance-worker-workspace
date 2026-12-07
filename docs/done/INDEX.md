@@ -38,6 +38,7 @@
 - 2026-10-03 · [Репо worker'а, registry и `mw add/list/remove`](short/03-10-26-app-02-worker-repo-and-registry.md)
 
 ## vuelta
+- 2026-12-08 · [SM-04.6 — `vuelta fix` для находок Dependabot после локальной проверки](short/25-11-26-vuelta-vulnerability-focus-06-dependabot-local-verification.md)
 - 2026-12-06 · [Isolated Docker config hides user-installed buildx, so embedded image builds fall back to the legacy builder](short/06-12-26-vuelta-isolated-docker-config-hides-buildx.md)
 - 2026-12-06 · [Retry Trivy DB download on textual gateway errors without a numeric status](short/06-12-26-vuelta-trivy-db-bad-gateway-unclassified.md)
 - 2026-12-03 · [Repair toolchain build cannot run behind a TLS-intercepting proxy with rate-limited Docker Hub](short/03-12-26-vuelta-toolchain-build-forced-pull.md)

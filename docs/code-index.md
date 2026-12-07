@@ -138,9 +138,6 @@
 - done · 16-07-26-vuelta-harden-docker-command-boundary — «Harden Docker Command Boundary»
 - done · 16-07-26-vuelta-harden-egress-proxy — «Harden Egress Proxy»
 
-### vuelta/internal/githubalerts/
-- wip · 25-11-26-vuelta-vulnerability-focus-06-dependabot-local-verification — «SM-04.6 — `vuelta fix` для находок Dependabot после локальной проверки»
-
 ### vuelta/internal/gitops/gitops.go
 - done · 13-07-26-vuelta-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
 
@@ -158,12 +155,6 @@
 
 ### vuelta/internal/pipeline/pipeline.go
 - done · 13-07-26-vuelta-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
-
-### vuelta/internal/remediation/fix.go
-- wip · 25-11-26-vuelta-vulnerability-focus-06-dependabot-local-verification — «SM-04.6 — `vuelta fix` для находок Dependabot после локальной проверки»
-
-### vuelta/internal/remediation/fix_test.go
-- wip · 25-11-26-vuelta-vulnerability-focus-06-dependabot-local-verification — «SM-04.6 — `vuelta fix` для находок Dependabot после локальной проверки»
 
 ### vuelta/internal/repopolicy/compose_images_test.go
 - done · 16-07-26-vuelta-pin-lint-image-digest — «Pin Lint Image Digest»
