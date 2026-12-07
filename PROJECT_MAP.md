@@ -25,7 +25,8 @@ dev/maintenance-worker-workspace/
 ├── .claude/skills/           # Claude links to shared skills
 ├── .claude/commands/         # Claude command adapters
 ├── _templates/sub-repo/      # template for new code repos
-└── app/PROJECT_MAP.md        # private worker repo, has its own update-project-map.sh
+├── app/PROJECT_MAP.md        # private worker repo, has its own update-project-map.sh
+└── vuelta/PROJECT_MAP.md     # public vuelta-cli repo, has its own update-project-map.sh
 ```
 
 ## Adding A Code Repo
@@ -43,6 +44,7 @@ Then replace the template placeholders (project name `maintenance-worker`, works
 | Repo | Map | Status |
 |---|---|---|
 | app | `app/PROJECT_MAP.md` | private; created by task `03-10-26-app-02-worker-repo-and-registry` |
+| vuelta | `vuelta/PROJECT_MAP.md` | public `luckyfoxdesign/vuelta-cli`; moved in by task `07-12-26-workspace-vuelta-workspace-merge` |
 
 ## app
 
@@ -51,6 +53,14 @@ Worker code: `mw` CLI, project registry, Renovate and vulnerability-scan workflo
 ```bash
 bash app/scripts/verify.sh    # gate: all checks in Docker
 app/bin/mw --help             # mw runs on the host: bash, git, gh, jq
+```
+
+## vuelta
+
+Vulnerability scan and fix CLI used by the worker. The worker pins a released binary (`app/bin/mw`), not this checkout. See `vuelta/PROJECT_MAP.md`; architecture in `docs/product/architecture/vuelta/`.
+
+```bash
+bash vuelta/scripts/verify.sh # gate: lint + test in Docker
 ```
 
 ## Active Tasks

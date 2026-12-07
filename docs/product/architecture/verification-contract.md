@@ -58,7 +58,7 @@ Three layers, each owned by exactly one place. Nothing is duplicated across repo
 | Gates | `scripts/verify.sh` and `<repo>/scripts/verify.sh` | Concrete pass/fail commands and change budgets |
 | Contract | The task file in `docs/wip/` | Per-task goal, non-goals, invariants, budget, verification |
 
-The protocol is universal and written once. Code gates are repo-specific because only `app/`, `landing/`, and `nginx/` know their test, lint, type-check, and build commands. Workspace tasks use root `scripts/verify.sh`, which runs workspace validators in strict mode instead of Docker.
+The protocol is universal and written once. Code gates are repo-specific because only `app/`, `vuelta/`, `landing/`, and `nginx/` know their test, lint, type-check, and build commands. Workspace tasks use root `scripts/verify.sh`, which runs workspace validators in strict mode instead of Docker.
 
 ### Executable gate
 

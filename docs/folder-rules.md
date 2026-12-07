@@ -1,6 +1,6 @@
 # Docs Rules
 
-`docs/` is workspace-level product documentation for all repos. Code repos (`app/`, `landing/`, `nginx`) do not keep their own product backlog.
+`docs/` is workspace-level product documentation for all repos. Code repos (`app/`, `vuelta/`, `landing/`, `nginx`) do not keep their own product backlog.
 
 `docs/wip/` is local and gitignored. `docs/backlog/frozen/` is local too; only its `README.md` is tracked.
 
@@ -94,6 +94,7 @@ Task filename format: `dd-mm-yy-<project>-<slug>.md`.
 | Project | Filename prefix | Frontmatter |
 |---|---|---|
 | app | `dd-mm-yy-app-...` | `project: app` |
+| vuelta | `dd-mm-yy-vuelta-...` | `project: vuelta` |
 | landing | `dd-mm-yy-landing-...` | `project: landing` |
 | nginx | `dd-mm-yy-nginx-...` | `project: nginx` |
 | workspace | `dd-mm-yy-workspace-...` | `project: workspace` |
@@ -119,7 +120,7 @@ Every task file in `docs/backlog/todo/` and `docs/wip/` carries these sections. 
 
 `Non-goals`, `Invariants`, `Change Budget`, and `Verification` are frozen before implementation and changed only on a new external fact: a contradicting test, a user requirement, API documentation, a production incident, or a confirmed architectural constraint.
 
-For `project: app|landing|nginx`, `Verification` includes `bash <repo>/scripts/verify.sh`. For `project: workspace`, it includes `bash scripts/verify.sh`. Add narrower acceptance commands when the standard gate does not prove the requested behavior.
+For `project: app|vuelta|landing|nginx`, `Verification` includes `bash <repo>/scripts/verify.sh`. For `project: workspace`, it includes `bash scripts/verify.sh`. Add narrower acceptance commands when the standard gate does not prove the requested behavior.
 
 Check:
 
@@ -238,7 +239,7 @@ Allowed `type`: `task`, `bug`, `idea`, `vision`, `architecture`, `decision`, `do
 
 Allowed `status`: `todo`, `wip`, `done`, `draft`, `blocked`.
 
-Allowed `project`: `app`, `landing`, `nginx`, `workspace`, `cross`.
+Allowed `project`: `app`, `vuelta`, `landing`, `nginx`, `workspace`, `cross`.
 
 Optional fields:
 

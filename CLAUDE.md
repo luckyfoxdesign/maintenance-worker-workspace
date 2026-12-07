@@ -2,7 +2,7 @@
 
 This repo stores shared LLM context, task docs, and product docs for `maintenance-worker`: it keeps dependencies of connected projects updated and fixed with Renovate, vuelta, and Claude routines. Design: `docs/product/architecture/maintenance-worker.md`.
 
-The only code repo is `app/`, the private worker repo (`mw` CLI, registry, workflows). It is a separate git repo, ignored by the workspace repo. The workspace is not deployed. Its repo is public, so docs never name connected projects or show registry contents.
+Code repos, each a separate git repo ignored by the workspace repo: `app/`, the private worker repo (`mw` CLI, registry, workflows), and `vuelta/`, the public scanner CLI `vuelta-cli`. The workspace is not deployed. Its repo is public, so docs never name connected projects or show registry contents.
 
 ## Source Of Truth
 
@@ -16,6 +16,7 @@ The only code repo is `app/`, the private worker repo (`mw` CLI, registry, workf
 | Where the worker runs, secrets, connecting projects | `docs/runbook-prod.md` |
 | Local development and `mw` on the host | `docs/runbook-local.md` |
 | App context | `app/CLAUDE.md`, `app/AGENTS.md` |
+| vuelta context | `vuelta/CLAUDE.md`, `docs/product/architecture/vuelta/` |
 | Completed tasks | `docs/done/short/` |
 
 ## Rules

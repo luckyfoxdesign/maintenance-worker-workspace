@@ -2,11 +2,12 @@
 
 Workspace for `maintenance-worker`, which keeps dependencies of connected projects updated with minimal manual work: Renovate opens update PRs, vuelta finds vulnerabilities, a Claude routine fixes what breaks and opens a fix PR, and a human merges it. Design: `docs/product/architecture/maintenance-worker.md`.
 
-This workspace repo is public and holds docs, tasks, and agent context. The worker code is the private repo `app/`, an independent git repo inside the workspace:
+This workspace repo is public and holds docs, tasks, and agent context. Code lives in two independent git repos inside the workspace: the private worker repo `app/` and the public scanner CLI `vuelta/` (`luckyfoxdesign/vuelta-cli`):
 
 ```text
 dev/maintenance-worker-workspace/
 ├── app/          # private worker repo: mw CLI, registry, workflows
+├── vuelta/       # public vuelta-cli: vulnerability scan and fix CLI
 └── docs/
 ```
 
@@ -43,12 +44,13 @@ After cloning this workspace into `dev/maintenance-worker-workspace/`:
 bash scripts/init-workspace.sh
 ```
 
-2. Clone the private worker repo into `app/` (owner access only).
+2. Clone the private worker repo into `app/` (owner access only) and `luckyfoxdesign/vuelta-cli` into `vuelta/`.
 3. Run both gates:
 
 ```bash
 bash scripts/verify.sh          # workspace validators
 bash app/scripts/verify.sh      # worker checks, in Docker
+bash vuelta/scripts/verify.sh   # vuelta checks, in Docker
 ```
 
 Host tools and `mw`: `docs/runbook-local.md`. A new code repo starts from `_templates/sub-repo/` (`PROJECT_MAP.md` → Adding A Code Repo). Keep workspace `PROJECT_MAP.md` as an aggregator only. Repo internals belong in `<repo>/PROJECT_MAP.md`.
@@ -90,7 +92,7 @@ docs/
     └── vision/       # product vision
 ```
 
-Task files are named `dd-mm-yy-<project>-<slug>.md`, where `<project>` is `app`, `landing`, `nginx`, `workspace`, or `cross`; this workspace uses `app` and `workspace`.
+Task files are named `dd-mm-yy-<project>-<slug>.md`, where `<project>` is `app`, `vuelta`, `landing`, `nginx`, `workspace`, or `cross`; this workspace uses `app`, `vuelta`, and `workspace`.
 
 Use:
 

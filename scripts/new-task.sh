@@ -25,8 +25,8 @@ if ! WORKSPACE_ROOT="$(cd "$WORKSPACE_ROOT" 2>/dev/null && pwd)"; then
 fi
 
 case "$PROJECT" in
-  app|landing|nginx|workspace|cross) ;;
-  *) echo "ERROR: project must be app, landing, nginx, workspace, or cross" >&2; exit 1 ;;
+  app|vuelta|landing|nginx|workspace|cross) ;;
+  *) echo "ERROR: project must be app, vuelta, landing, nginx, workspace, or cross" >&2; exit 1 ;;
 esac
 
 if [[ ! "$SLUG" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
@@ -40,7 +40,7 @@ if [[ "$PROJECT" == "cross" ]]; then
   seen=","
   for cross_project in "$@"; do
     case "$cross_project" in
-      app|landing|nginx|workspace) ;;
+      app|vuelta|landing|nginx|workspace) ;;
       *) echo "ERROR: invalid cross project: $cross_project" >&2; exit 1 ;;
     esac
     if [[ "$seen" == *",$cross_project,"* ]]; then

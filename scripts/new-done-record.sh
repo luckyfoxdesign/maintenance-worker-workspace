@@ -40,7 +40,7 @@ if [[ "$TASK_DIR" != "$WORKSPACE_ROOT/docs/wip" ]]; then
 fi
 
 TASK_FILE="$(basename "$TASK_PATH")"
-if [[ ! "$TASK_FILE" =~ ^[0-9]{2}-[0-9]{2}-[0-9]{2}-(app|landing|nginx|workspace|cross)-[a-z0-9]+(-[a-z0-9]+)*\.md$ ]]; then
+if [[ ! "$TASK_FILE" =~ ^[0-9]{2}-[0-9]{2}-[0-9]{2}-(app|vuelta|landing|nginx|workspace|cross)-[a-z0-9]+(-[a-z0-9]+)*\.md$ ]]; then
   echo "ERROR: invalid task filename: $TASK_FILE" >&2
   exit 1
 fi
@@ -53,7 +53,7 @@ while [[ "$#" -gt 0 ]]; do
   commit_hash="$2"
   commit_subject="$3"
   shift 3
-  case "$commit_repo" in app|landing|nginx|workspace) ;; *) echo "ERROR: invalid commit repo: $commit_repo" >&2; exit 1 ;; esac
+  case "$commit_repo" in app|vuelta|landing|nginx|workspace) ;; *) echo "ERROR: invalid commit repo: $commit_repo" >&2; exit 1 ;; esac
   [[ "$commit_hash" =~ ^[0-9a-f]{7,40}$ ]] || { echo "ERROR: invalid commit hash: $commit_hash" >&2; exit 1; }
   [[ -n "$commit_subject" && "$commit_subject" != *$'\n'* ]] || { echo "ERROR: invalid commit subject" >&2; exit 1; }
   COMMIT_REPOS+=("$commit_repo")

@@ -1,6 +1,6 @@
 # maintenance-worker Workspace — Agent Instructions
 
-`dev/maintenance-worker-workspace/` stores agent context/tasks/docs for `maintenance-worker`. The only code repo, `app/` (private worker repo), is gitignored; search explicit repo paths and use task paths like `app/bin/mw`.
+`dev/maintenance-worker-workspace/` stores agent context/tasks/docs for `maintenance-worker`. Code repos `app/` (private worker repo) and `vuelta/` (public scanner CLI `vuelta-cli`) are gitignored; search explicit repo paths and use task paths like `app/bin/mw`.
 
 ## Local Permissions
 
@@ -23,7 +23,7 @@
 When asked to create, draft, or formalize a task:
 
 1. Read `PROJECT_MAP.md`, `CLAUDE.md`, `docs/folder-rules.md`, and `docs/product/architecture/verification-contract.md`.
-2. Choose `project: app|landing|nginx|workspace|cross`; list `projects` for `cross`. Read affected repo maps/context if present, then only relevant code/docs. Never read secret-like files.
+2. Choose `project: app|vuelta|landing|nginx|workspace|cross`; list `projects` for `cross`. Read affected repo maps/context if present, then only relevant code/docs. Never read secret-like files.
 3. Define outcome, boundaries, invariants, paths, and acceptance behavior. Ask only when missing information materially changes scope; otherwise record assumptions in `Context`.
 4. Run `bash scripts/new-task.sh <project> <slug> [cross-project ...]` for dates/name and mandatory frontmatter without overwrite. Add only useful optional metadata.
 5. Add todo status/last-checked date and fill every contract section without placeholders. Set numeric file/dependency/abstraction limits, exact verification (`<repo>/scripts/verify.sh` or `scripts/verify.sh`), and every example stop condition.
@@ -40,7 +40,7 @@ When the user asks to start a task:
 2. Move it to `docs/wip/`, preserving the full filename, and reply exactly: `Task moved: docs/wip/<filename>`
 3. Read in order: `PROJECT_MAP.md`, `CLAUDE.md`, the WIP task, then affected repo maps/context if present.
 4. Freeze `Non-goals`, `Invariants`, `Change Budget`, and `Verification`; show a 3–7 step plan and wait for confirmation.
-5. After confirmation, run `bash scripts/task-branch.sh start <repo> <slug>` for `app|landing|nginx`, once per code repo in `projects` for `cross`, and not for `workspace`; `<slug>` is the filename tail after date/project and before `.md`.
+5. After confirmation, run `bash scripts/task-branch.sh start <repo> <slug>` for `app|vuelta|landing|nginx`, once per code repo in `projects` for `cross`, and not for `workspace`; `<slug>` is the filename tail after date/project and before `.md`.
 6. Implement under repo-local `AGENTS.md`; expand the frozen contract only for a new external fact.
 7. When implementation and required checks finish, say: `Done. You can close the task with /complete-task.`
 
@@ -51,7 +51,7 @@ When the user asks to start a task:
 When the user asks to complete a task:
 
 1. Identify one active task in `docs/wip/`; if unclear, list tasks and ask. Read it and preserve its filename for both done records.
-2. Determine targets: one repo for `app|landing|nginx`, none for `workspace`, or `projects` for `cross`.
+2. Determine targets: one repo for `app|vuelta|landing|nginx`, none for `workspace`, or `projects` for `cross`.
 3. Run every command in task `Verification`; also run `scripts/verify.sh` for `workspace` or each `<repo>/scripts/verify.sh` if absent. Record concise evidence. Any failed command blocks closure.
 4. Run the mandatory review pass per [`/review-task`](#review-task-equivalent); then make only minimal fixes for admissible findings and re-run affected verification.
 5. In each code repo, inspect status/diff/budget, stage only task paths, run `bash scripts/check-staged-paths.sh <repo>`, commit `feat: ...` or `fix: ...`, record its short hash (or a relevant existing commit if unchanged), then run `bash scripts/task-branch.sh finish <repo> <slug>`; it guards, merges locally, stops on conflict, and deletes the branch.

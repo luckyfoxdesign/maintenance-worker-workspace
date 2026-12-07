@@ -2,21 +2,226 @@
 
 # Code → Tasks Index
 
+### app/.claude/skills/fix-dependency/SKILL.md
+- todo · 07-12-26-app-04h-routine-dispatch-automerge-after-publish — «Routine запускает security automerge сразу после публикации fix-PR»
+
 ### app/.github/workflows/
 - todo · 03-12-26-app-08-goal-acceptance — «Приёмка основной цели на подключённых проектах»
+
+### app/.github/workflows/security-automerge.yml
+- todo · 07-12-26-app-04g-security-automerge-follow-pending — «Security automerge доводит пачку fix-PR до конца за один запуск»
+- todo · 07-12-26-app-04h-routine-dispatch-automerge-after-publish — «Routine запускает security automerge сразу после публикации fix-PR»
 
 ### app/.github/workflows/security-scan.yml
 - todo · 03-12-26-app-03c-image-base-update-live-check — «Живая проверка: новый digest базового образа закрывает image Issue»
 
 ### app/bin/mw
 - todo · 03-12-26-app-08-goal-acceptance — «Приёмка основной цели на подключённых проектах»
+- todo · 07-12-26-app-04h-routine-dispatch-automerge-after-publish — «Routine запускает security automerge сразу после публикации fix-PR»
 
 ### app/renovate/default.json
 - todo · 03-12-26-app-03c-image-base-update-live-check — «Живая проверка: новый digest базового образа закрывает image Issue»
+
+### app/scripts/security-automerge.sh
+- todo · 07-12-26-app-04g-security-automerge-follow-pending — «Security automerge доводит пачку fix-PR до конца за один запуск»
 
 ### app/scripts/security-sync.sh
 - todo · 03-12-26-app-03c-image-base-update-live-check — «Живая проверка: новый digest базового образа закрывает image Issue»
 
 ### app/src/...
 - todo · 00-00-00-app-example-task — «Example Task»
+
+### app/test/security-automerge-setup.bash
+- todo · 07-12-26-app-04g-security-automerge-follow-pending — «Security automerge доводит пачку fix-PR до конца за один запуск»
+
+### app/test/security-automerge.bats
+- todo · 07-12-26-app-04g-security-automerge-follow-pending — «Security automerge доводит пачку fix-PR до конца за один запуск»
+
+### vuelta/AGENTS.md
+- todo · 07-12-26-workspace-vuelta-workspace-merge — «Перенос воркспейса vuelta в maintenance-worker-workspace»
+
+### vuelta/CLAUDE.md
+- todo · 07-12-26-workspace-vuelta-workspace-merge — «Перенос воркспейса vuelta в maintenance-worker-workspace»
+
+### vuelta/PROJECT_MAP.md
+- done · 16-07-26-vuelta-pin-lint-image-digest — «Pin Lint Image Digest»
+
+### vuelta/README.md
+- done · 16-07-26-vuelta-pin-lint-image-digest — «Pin Lint Image Digest»
+
+### vuelta/acceptance
+- done · 17-07-26-vuelta-real-engine-scan-acceptance-matrix — «Add real-engine scan acceptance matrix»
+
+### vuelta/acceptance/realengine_test.go
+- done · 16-07-26-vuelta-docker-context-identity — «Docker Context And Daemon Identity»
+
+### vuelta/cmd/vuelta
+- done · 17-07-26-vuelta-real-engine-scan-acceptance-matrix — «Add real-engine scan acceptance matrix»
+
+### vuelta/cmd/vuelta/cli.go
+- done · 25-07-26-vuelta-scan-progress-indicator — «Interactive Progress Indicator During Scan»
+
+### vuelta/cmd/vuelta/docker.go
+- done · 16-07-26-vuelta-docker-context-identity — «Docker Context And Daemon Identity»
+
+### vuelta/cmd/vuelta/main.go
+- done · 13-07-26-vuelta-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
+- done · 13-07-26-vuelta-init-g-production-deploy — «ТЗ: vuelta — часть G. Проверяемый production deploy и rollback»
+
+### vuelta/cmd/vuelta/scan.go
+- done · 16-07-26-vuelta-harden-local-tool-resolution — «Harden Local Tool Resolution»
+- done · 25-07-26-vuelta-scan-progress-indicator — «Interactive Progress Indicator During Scan»
+- done · 25-07-26-vuelta-verbose-output-structure — «Structure `--verbose` Scan Output»
+
+### vuelta/cmd/vuelta/scan_test.go
+- done · 25-07-26-vuelta-scan-progress-indicator — «Interactive Progress Indicator During Scan»
+- done · 25-07-26-vuelta-verbose-output-structure — «Structure `--verbose` Scan Output»
+
+### vuelta/cmd/vuelta/spinner.go
+- done · 25-07-26-vuelta-scan-progress-indicator — «Interactive Progress Indicator During Scan»
+
+### vuelta/cmd/vuelta/spinner_test.go
+- done · 25-07-26-vuelta-scan-progress-indicator — «Interactive Progress Indicator During Scan»
+
+### vuelta/compose.yml
+- done · 16-07-26-vuelta-harden-egress-proxy — «Harden Egress Proxy»
+- done · 16-07-26-vuelta-pin-lint-image-digest — «Pin Lint Image Digest»
+
+### vuelta/config.example.yaml
+- done · 13-07-26-vuelta-init-g-production-deploy — «ТЗ: vuelta — часть G. Проверяемый production deploy и rollback»
+
+### vuelta/deploy/com.vuelta.run.plist
+- done · 13-07-26-vuelta-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
+
+### vuelta/deploy/vuelta-deploy-worker.service
+- done · 13-07-26-vuelta-init-g-production-deploy — «ТЗ: vuelta — часть G. Проверяемый production deploy и rollback»
+
+### vuelta/deploy/vuelta-deploy-worker.timer
+- done · 13-07-26-vuelta-init-g-production-deploy — «ТЗ: vuelta — часть G. Проверяемый production deploy и rollback»
+
+### vuelta/deploy/vuelta.service
+- done · 13-07-26-vuelta-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
+
+### vuelta/deploy/vuelta.timer
+- done · 13-07-26-vuelta-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
+
+### vuelta/egress/main.go
+- done · 16-07-26-vuelta-harden-egress-proxy — «Harden Egress Proxy»
+
+### vuelta/internal/autofix/autofix.go
+- done · 16-07-26-vuelta-harden-docker-command-boundary — «Harden Docker Command Boundary»
+
+### vuelta/internal/config/config.go
+- done · 13-07-26-vuelta-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
+- done · 13-07-26-vuelta-init-g-production-deploy — «ТЗ: vuelta — часть G. Проверяемый production deploy и rollback»
+- done · 16-07-26-vuelta-docker-context-identity — «Docker Context And Daemon Identity»
+
+### vuelta/internal/deployworker/compose.go
+- done · 13-07-26-vuelta-init-g-production-deploy — «ТЗ: vuelta — часть G. Проверяемый production deploy и rollback»
+- done · 16-07-26-vuelta-docker-context-identity — «Docker Context And Daemon Identity»
+- done · 16-07-26-vuelta-harden-docker-command-boundary — «Harden Docker Command Boundary»
+
+### vuelta/internal/deployworker/tag.go
+- done · 13-07-26-vuelta-init-g-production-deploy — «ТЗ: vuelta — часть G. Проверяемый production deploy и rollback»
+
+### vuelta/internal/deployworker/verify.go
+- done · 13-07-26-vuelta-init-g-production-deploy — «ТЗ: vuelta — часть G. Проверяемый production deploy и rollback»
+
+### vuelta/internal/deployworker/worker.go
+- done · 13-07-26-vuelta-init-g-production-deploy — «ТЗ: vuelta — часть G. Проверяемый production deploy и rollback»
+
+### vuelta/internal/dockerexec/dockerexec.go
+- done · 16-07-26-vuelta-docker-context-identity — «Docker Context And Daemon Identity»
+- done · 16-07-26-vuelta-harden-docker-command-boundary — «Harden Docker Command Boundary»
+
+### vuelta/internal/dockerexec/endpoint_unix.go
+- done · 16-07-26-vuelta-docker-context-identity — «Docker Context And Daemon Identity»
+
+### vuelta/internal/egress
+- done · 17-07-26-vuelta-real-engine-scan-acceptance-matrix — «Add real-engine scan acceptance matrix»
+
+### vuelta/internal/egress/egress.go
+- done · 16-07-26-vuelta-harden-docker-command-boundary — «Harden Docker Command Boundary»
+- done · 16-07-26-vuelta-harden-egress-proxy — «Harden Egress Proxy»
+
+### vuelta/internal/githubalerts/
+- wip · 25-11-26-vuelta-vulnerability-focus-06-dependabot-local-verification — «SM-04.6 — `vuelta fix` для находок Dependabot после локальной проверки»
+
+### vuelta/internal/gitops/gitops.go
+- done · 13-07-26-vuelta-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
+
+### vuelta/internal/localexec/localexec.go
+- done · 16-07-26-vuelta-harden-local-tool-resolution — «Harden Local Tool Resolution»
+
+### vuelta/internal/localupdate/localupdate.go
+- done · 16-07-26-vuelta-harden-local-tool-resolution — «Harden Local Tool Resolution»
+
+### vuelta/internal/logging/logging.go
+- done · 13-07-26-vuelta-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
+
+### vuelta/internal/notify/notify.go
+- done · 13-07-26-vuelta-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
+
+### vuelta/internal/pipeline/pipeline.go
+- done · 13-07-26-vuelta-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
+
+### vuelta/internal/remediation/fix.go
+- wip · 25-11-26-vuelta-vulnerability-focus-06-dependabot-local-verification — «SM-04.6 — `vuelta fix` для находок Dependabot после локальной проверки»
+
+### vuelta/internal/remediation/fix_test.go
+- wip · 25-11-26-vuelta-vulnerability-focus-06-dependabot-local-verification — «SM-04.6 — `vuelta fix` для находок Dependabot после локальной проверки»
+
+### vuelta/internal/repopolicy/compose_images_test.go
+- done · 16-07-26-vuelta-pin-lint-image-digest — «Pin Lint Image Digest»
+
+### vuelta/internal/tasks/tasks.go
+- done · 13-07-26-vuelta-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
+- done · 13-07-26-vuelta-init-g-production-deploy — «ТЗ: vuelta — часть G. Проверяемый production deploy и rollback»
+
+### vuelta/internal/testfixture
+- done · 17-07-26-vuelta-real-engine-scan-acceptance-matrix — «Add real-engine scan acceptance matrix»
+
+### vuelta/internal/testrunner/testrunner.go
+- done · 13-07-26-vuelta-fix-compose-policy-boundaries — «Закрыть обходы Compose policy за пределы sandbox»
+- done · 16-07-26-vuelta-harden-docker-command-boundary — «Harden Docker Command Boundary»
+
+### vuelta/internal/testrunner/testrunner_test.go
+- done · 13-07-26-vuelta-fix-compose-policy-boundaries — «Закрыть обходы Compose policy за пределы sandbox»
+
+### vuelta/internal/toolchain
+- done · 17-07-26-vuelta-real-engine-scan-acceptance-matrix — «Add real-engine scan acceptance matrix»
+
+### vuelta/internal/updater
+- done · 17-07-26-vuelta-real-engine-scan-acceptance-matrix — «Add real-engine scan acceptance matrix»
+
+### vuelta/internal/updater/snapshot.go
+- done · 17-07-26-vuelta-node-bun-and-pip-tools-scan-gaps — «Fix node/bun and python/pip-tools scan gaps»
+
+### vuelta/internal/updater/updater.go
+- done · 13-07-26-vuelta-fix-updater-command-isolation — «Устранить shell injection и усилить контейнер updater»
+- done · 16-07-26-vuelta-harden-docker-command-boundary — «Harden Docker Command Boundary»
+
+### vuelta/internal/updater/updater_stacks.go
+- done · 13-07-26-vuelta-fix-updater-command-isolation — «Устранить shell injection и усилить контейнер updater»
+
+### vuelta/internal/vulnscan
+- done · 17-07-26-vuelta-real-engine-scan-acceptance-matrix — «Add real-engine scan acceptance matrix»
+
+### vuelta/internal/vulnscan/vulnscan.go
+- done · 16-07-26-vuelta-harden-docker-command-boundary — «Harden Docker Command Boundary»
+
+### vuelta/scanner-images
+- done · 17-07-26-vuelta-real-engine-scan-acceptance-matrix — «Add real-engine scan acceptance matrix»
+
+### vuelta/scanner-images/bun-ncu.Dockerfile
+- done · 17-07-26-vuelta-node-bun-and-pip-tools-scan-gaps — «Fix node/bun and python/pip-tools scan gaps»
+
+### vuelta/scanner-images/python-pip-tools.Dockerfile
+- done · 17-07-26-vuelta-node-bun-and-pip-tools-scan-gaps — «Fix node/bun and python/pip-tools scan gaps»
+
+### vuelta/scripts/verify.sh
+- todo · 07-12-26-workspace-vuelta-workspace-merge — «Перенос воркспейса vuelta в maintenance-worker-workspace»
+
+### vuelta/testdata/fixtures/
+- done · 13-07-26-vuelta-fix-compose-policy-boundaries — «Закрыть обходы Compose policy за пределы sandbox»
 
