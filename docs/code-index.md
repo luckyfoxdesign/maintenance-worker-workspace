@@ -2,21 +2,18 @@
 
 # Code → Tasks Index
 
-### app/.claude/skills/fix-dependency/SKILL.md
-- todo · 07-12-26-app-04h-routine-dispatch-automerge-after-publish — «Routine запускает security automerge сразу после публикации fix-PR»
-
 ### app/.github/workflows/
 - todo · 03-12-26-app-08-goal-acceptance — «Приёмка основной цели на подключённых проектах»
 
 ### app/.github/workflows/security-automerge.yml
-- todo · 07-12-26-app-04h-routine-dispatch-automerge-after-publish — «Routine запускает security automerge сразу после публикации fix-PR»
+- todo · 08-12-26-app-04i-security-automerge-dispatch-live-check — «Живая проверка: security fix-PR сливается сразу после публикации routine»
 
 ### app/.github/workflows/security-scan.yml
 - todo · 03-12-26-app-03c-image-base-update-live-check — «Живая проверка: новый digest базового образа закрывает image Issue»
 
 ### app/bin/mw
 - todo · 03-12-26-app-08-goal-acceptance — «Приёмка основной цели на подключённых проектах»
-- todo · 07-12-26-app-04h-routine-dispatch-automerge-after-publish — «Routine запускает security automerge сразу после публикации fix-PR»
+- todo · 08-12-26-app-04i-security-automerge-dispatch-live-check — «Живая проверка: security fix-PR сливается сразу после публикации routine»
 
 ### app/renovate/default.json
 - todo · 03-12-26-app-03c-image-base-update-live-check — «Живая проверка: новый digest базового образа закрывает image Issue»
