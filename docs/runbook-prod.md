@@ -159,6 +159,8 @@ Suspected leak: revoke first (delete the PAT in GitHub settings, or **Revoke** i
 
 ## Connecting A Project
 
+Use `/connect-project <local path | owner/repo>` (`.claude/skills/connect-project/SKILL.md`): the agent surveys the project, asks for one "yes" on a plan, then runs the steps below as phases with `mw doctor` after each, and creates the routine through the routines API. The owner only generates the routine API token in the web and stores it with `gh secret set` (plus creating a cloud environment when no existing one fits). The steps below are the manual reference for that flow.
+
 1. Prepare the project in its own workspace: PR CI calls `scripts/verify.sh`; verify runs in Docker without real secrets; the repo has a committed lockfile (`package-lock.json`, `uv.lock`, `bun.lock`, `bun.lockb`, or `go.sum`, including subdirectories). A dependency manifest alone is insufficient. Verify the lock actually matches the install/build commands.
    - Web/API: smoke a built production image, check health and meaningful content/API behavior, including a failed request. A process being running or a constant health response alone is insufficient.
    - Stateful: additionally prove backup restore and migrations against disposable synthetic data; define data-compatible rollback separately. Never use a production volume or secret in CI.
@@ -174,7 +176,7 @@ Suspected leak: revoke first (delete the PAT in GitHub settings, or **Revoke** i
 3. Get the `registry.json` change together with `app/projects/<name>/` onto `main` of `app/`: workflows read the registry from there. Merge the onboarding PR in the project repo.
    - Onboarding sets the project's weekday in `Europe/Madrid`, including lockfile maintenance, and disables automerge with final package rules: one by package name, one for lock file maintenance, which has no package name. After an explicit approval, removing those repository rules opts the project into the shared stable patch/minor automerge policy. The initial global pilot override was removed after live manual-merge acceptance; security-PR exclusions remain forced globally.
    - Existing Renovate configs block connection before any writes; migrate them explicitly rather than overwriting them. A failed onboarding leaves the registry unchanged but may leave labels/branches/PRs. Retry reuses only a matching onboarding branch whose diff adds just `renovate.json`; inspect other partial branches manually.
-4. Create the project routine by hand on `claude.ai/code/routines` or with `/schedule`; there is no API for it:
+4. Create the project routine through the routines API (`RemoteTrigger`, as `/connect-project` does), on `claude.ai/code/routines`, or with `/schedule`. The API cannot create a cloud environment (the routine references an existing `environment_id`) or generate the API token; both are web only:
    - repositories: the project repos, the worker repo, and the project's workspace repo if it has one;
    - schedule: weekly on the project's day; prompt, Setup script and environment: `prompt.txt`, `setup.sh` and `routine.json` of `app/projects/<name>/`;
    - connectors: remove every connector the routine does not need, since all are included by default;

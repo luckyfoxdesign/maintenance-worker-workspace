@@ -81,6 +81,7 @@ Workspace `docs/` is product documentation; rules live in `docs/folder-rules.md`
 - `scripts/verify.sh` — strict executable gate for workspace tasks.
 - `scripts/new-task.sh`, `scripts/task-branch.sh`, `scripts/check-staged-paths.sh`, `scripts/new-done-record.sh` — deterministic lifecycle mechanics used above.
 - `scripts/build-done-index.py`, `scripts/build-code-index.py` — generated done/code indexes.
+- `/connect-project` (`.claude/skills/connect-project/`) — connect a project end to end; manual steps: `docs/runbook-prod.md` → Connecting A Project.
 - Validators warn where supported; the gate is strict. `scripts/check-no-flow-duplication.sh` keeps this file canonical.
 
 ## LLM Memory
