@@ -38,7 +38,7 @@ SM-09. Never copy private repo names, source lists or evidence URLs to public do
 |---|---|---|
 | Renovate, self-hosted | GitHub Actions of `app/` | daily; manual run with dry-run |
 | Vulnerability scan, vuelta | GitHub Actions of `app/` | daily |
-| Security PR automerge | GitHub Actions of `app/` | every 30 minutes (GitHub fires every 8–10 hours); a live run repeats up to 8 passes; manual dry-run by default |
+| Security PR automerge | GitHub Actions of `app/` | every 30 minutes (GitHub fires every 8–10 hours) and right after a security `mw publish`; a live run repeats up to 8 passes; manual dry-run by default |
 | Project routine | Claude cloud routine, one per project | weekly on the project's day; API trigger for urgent fixes |
 | CI of a connected repo | GitHub Actions of that repo | every PR |
 | `mw` | host, routine VM, workflows of `app/` | by hand or as a step |
@@ -259,6 +259,13 @@ These modes do not alter Renovate policy or certify business correctness or depl
 using the existing `RENOVATE_TOKEN` (Contents/Pull requests write, Issues and
 Commit statuses read). It never checks out candidate PRs, approves reviews or
 bypasses repository rules. No additional routine or token is needed.
+
+A successful security `mw publish` also dispatches one live run (`ref=main`,
+`dry-run=false`) in the worker repo (`MW_WORKER_REPO`, default this worker) through
+the routine's GitHub connection, so the PR merges about when its CI turns green.
+A failed dispatch only prints a warning; the schedule remains the fallback.
+Every live run, scheduled, dispatched by `mw publish` or manual, is skipped unless
+`SECURITY_AUTOMERGE_ENABLED` is `true`; a manual dry-run always runs.
 
 `mw publish` records successful project verify and complete vulnerability rescan
 for the exact published SHA/Issue/target in an Issue comment. Only the PR author's
