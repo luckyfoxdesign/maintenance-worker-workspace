@@ -74,6 +74,10 @@ gh run list -R luckyfoxdesign/maintenance-worker-app --limit 20
 - [ ] Два и более fix-PR одного репо слиты automerge без ручных действий: отставший после
   merge первого получил update branch от automerge (`branch update requested`), прошёл CI и
   был слит штатным запуском (перенесено из `04f-security-automerge-update-behind-fix-pr`).
+- [ ] Живой запуск `Security automerge` с незавершённой работой (fix-PR с идущим CI или
+  отставшая PR) сделал повторный проход в том же job: в логе `Pass 2 of 8` или дальше после
+  `merged PR`, `branch update requested` или `reason=ci_pending` (перенесено из
+  `07-12-26-app-04g-security-automerge-follow-pending` решением владельца 2026-12-08).
 - [ ] Уязвимость в базовом образе прошла путь Issue → PR с новым образом → merge →
   полный скан закрыл Issue, без ручных действий.
 - [ ] Обновление с красными тестами дало `needs-human` и уведомление в Inbox владельца.

@@ -9,7 +9,6 @@
 - todo · 03-12-26-app-08-goal-acceptance — «Приёмка основной цели на подключённых проектах»
 
 ### app/.github/workflows/security-automerge.yml
-- todo · 07-12-26-app-04g-security-automerge-follow-pending — «Security automerge доводит пачку fix-PR до конца за один запуск»
 - todo · 07-12-26-app-04h-routine-dispatch-automerge-after-publish — «Routine запускает security automerge сразу после публикации fix-PR»
 
 ### app/.github/workflows/security-scan.yml
@@ -22,20 +21,11 @@
 ### app/renovate/default.json
 - todo · 03-12-26-app-03c-image-base-update-live-check — «Живая проверка: новый digest базового образа закрывает image Issue»
 
-### app/scripts/security-automerge.sh
-- todo · 07-12-26-app-04g-security-automerge-follow-pending — «Security automerge доводит пачку fix-PR до конца за один запуск»
-
 ### app/scripts/security-sync.sh
 - todo · 03-12-26-app-03c-image-base-update-live-check — «Живая проверка: новый digest базового образа закрывает image Issue»
 
 ### app/src/...
 - todo · 00-00-00-app-example-task — «Example Task»
-
-### app/test/security-automerge-setup.bash
-- todo · 07-12-26-app-04g-security-automerge-follow-pending — «Security automerge доводит пачку fix-PR до конца за один запуск»
-
-### app/test/security-automerge.bats
-- todo · 07-12-26-app-04g-security-automerge-follow-pending — «Security automerge доводит пачку fix-PR до конца за один запуск»
 
 ### vuelta/PROJECT_MAP.md
 - done · 16-07-26-vuelta-pin-lint-image-digest — «Pin Lint Image Digest»
