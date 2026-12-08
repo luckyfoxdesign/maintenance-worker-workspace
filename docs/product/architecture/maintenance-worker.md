@@ -26,8 +26,8 @@ Worker держит подключённые проекты и их Docker-об�
 2. **Задача.** Каждая причина обновления — одна GitHub Issue или PR с объяснением: что
    обновить, с какой версии на какую и зачем. Уязвимость и сломанный Renovate-PR дают
    Issue (CVE и severity, лог CI); плановое и major-обновление — PR Renovate с release
-   notes, без отдельной Issue. Образ даёт одну Issue на образ со списком CVE, а не Issue
-   на пару CVE × пакет.
+   notes, без отдельной Issue. Пакет даёт одну Issue и один fix-PR со списком всех своих
+   CVE, образ — одну Issue на образ со списком CVE, а не Issue на пару CVE × пакет.
 3. **Обновление.** Worker сам готовит PR: зависимости — Renovate или `vuelta fix`,
    образ — новый тег или digest базового образа в Dockerfile/Compose. Зелёный CI —
    merge автоматически, Issue закрывается.
@@ -145,7 +145,15 @@ vuelta (ежедневно) ─ находка ──┤
 - сбой инфраструктуры (лимит подписки, Docker, сеть) → обратно в `llm-fix`, тот же счётчик;
 - fix-PR закрыт без merge или красный в CI → `needs-human`.
 
-Дубли исключает скрытый ключ в теле Issue: для Renovate — репо и ветка `renovate/…` (не номер PR: Renovate может пересоздать PR), для уязвимостей пакетов — репо, scope, id и пакет, для образа — репо и scope образа.
+Дубли исключает скрытый ключ в теле Issue: для Renovate — репо и ветка `renovate/…` (не номер PR: Renovate может пересоздать PR), для уязвимостей пакетов — репо, scope и пакет, для образа — репо и scope образа.
+
+Уязвимости одного пакета в одном scope дают один Issue `Security: <N> vulnerabilities in <package>`
+со списком CVE и максимальной severity. Метка `llm-fix`, если исправление есть хотя бы у
+одной CVE. `mw security-fix` передаёт vuelta каждую такую CVE, `mw guard` требует, чтобы
+после fix пропали все они; CVE без исправления следующий полный скан откроет как `no-fix`.
+Полный отчёт закрывает прежние Issues «одна CVE пакета» как `not_planned` с комментарием
+«superseded by #<group>». Issue в `llm-in-progress`, `fix-proposed` или `needs-human`
+доходит свой fix-flow в прежнем формате, а `mw claim` группы ждёт его завершения.
 
 Image-находки одного scope дают один Issue `Security: <N> findings in <image>` со
 списком пар CVE × пакет и максимальной severity; срочный запуск routine он не вызывает,
