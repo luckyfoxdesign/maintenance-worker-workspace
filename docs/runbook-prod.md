@@ -175,8 +175,8 @@ Suspected leak: revoke first (delete the PAT in GitHub settings, or **Revoke** i
    - schedule: weekly on the project's day; prompt, Setup script and environment: `prompt.txt`, `setup.sh` and `routine.json` of `app/projects/<name>/`;
    - connectors: remove every connector the routine does not need, since all are included by default;
    - API trigger: web only, after the routine is saved: **Edit** → **Add another trigger** → **API** → **Generate token**. The token is shown once.
-5. Save the token: `gh secret set ROUTINE_TOKEN_<PROJECT>` in `app/`.
-6. Check that `app/bin/mw list` shows the project.
+5. Save the token and the trigger id in `app/`: `gh secret set ROUTINE_TOKEN_<PROJECT>`, then `gh variable set ROUTINE_ID_<PROJECT> --body trig_…` (the id from the trigger URL). The vulnerability scan needs both to start urgent runs; without the variable it fails silently for this project.
+6. Run `app/bin/mw doctor <name>`. It only reads and prints one `<ok|fail|wait|skip> <check> <detail>` line per check: `registry`, `files`, and per repo `ci`, `onboarding`, `labels`, then `routine-token`, `routine-id`, `schedule`, `heartbeat`. Each `fail` is followed by `  next:` with the step to take. Exit `0` means fully connected, `1` a fail, `3` only waits remain (CI still running, no heartbeat before the first routine run). Without a name it prints one line per project. Alerts (`TELEGRAM_TOPICS`, `MAINTENANCE_ROUTINE_SCHEDULES`) are not checked.
 
 Disconnecting: run `app/bin/mw remove <name>`, delete `app/projects/<name>/` in the same commit, and get the change onto `main`; delete the routine on `claude.ai/code/routines`; run `gh secret delete ROUTINE_TOKEN_<PROJECT>` in `app/`; remove `renovate.json` from the project repo through a PR.
 

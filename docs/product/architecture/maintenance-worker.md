@@ -198,6 +198,7 @@ dry-run подключённого проекта без Issue writes и routine
 ## Ручной режим
 
 - `mw status` — сводка по всем проектам: Issues по состояниям, красные Renovate-PR, открытые fix-PR.
+- `mw doctor [<project>]` — только чтение: подключён ли проект полностью (registry, `projects/<name>/`, CI, `renovate.json`, лейблы, секрет и переменная рутины, schedule, heartbeat); строки `ok|fail|wait|skip` с `next:` под каждым `fail`, exit `0`/`1`/`3`.
 - Issue `needs-human` содержит причину, черновую ветку и ссылку на сессию. Сессию можно продолжить в браузере или забрать в терминал: `claude --teleport <id>` в чистом checkout репо, удобнее в отдельном worktree.
 - Requeue такой Issue (`needs-human` → `llm-fix`) начинает ветку заново. Если на remote уже есть черновая `claude/mw-<n>`, не предок новой работы, `mw publish` без force добавляет merge-коммит с файлами новой работы и старой веткой вторым родителем: push идёт fast-forward, SHA старой ветки попадает в комментарий Issue.
 
