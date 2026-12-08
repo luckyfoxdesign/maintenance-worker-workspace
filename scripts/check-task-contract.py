@@ -63,7 +63,9 @@ def main() -> int:
     for directory in SCAN_DIRS:
         if not directory.exists():
             continue
-        for md in sorted(directory.glob("*.md")):
+        for md in sorted(directory.rglob("*.md")):
+            if md.name in {"README.md", "INDEX.md"}:
+                continue
             text = md.read_text(encoding="utf-8")
             if is_template_example(text):
                 continue

@@ -19,8 +19,8 @@ related_docs:
 
 # Живая проверка: новый digest базового образа закрывает image Issue
 
-**Status:** todo, not started
-**Last checked:** 2026-12-03
+**Status:** todo, waiting for an upstream digest push
+**Last checked:** 2026-12-04
 
 ## Goal
 
@@ -89,3 +89,17 @@ security-scan dry-run и строки лога с ожидаемым закры�
 2. После окна Renovate и 3 дней проверить PR `docker-digests` и его CI.
 3. После merge запустить security-scan dry-run, сохранить id прогона и строки закрытия.
 4. Дождаться планового скана и проверить закрытие Issue.
+
+## Progress
+
+- 2026-12-04: branch `task/03c-image-base-update-live-check` in app (empty, budget 0
+  files). `bash app/scripts/verify.sh` → `OK: all configured gates passed` (lint, test,
+  renovate). Group `docker-digests` (`2e20df5`) is in `origin/main`.
+- 2026-12-04: trigger not met. Both base images pinned in connected repos have the same
+  digest as Docker Hub now (tags last pushed 2026-11-25 and 2026-10-19). No
+  `docker-digests` PR has existed yet. The pilot with open image Issues is the expected
+  candidate.
+- Next check: the Docker Hub index digest of the pinned tags vs the Dockerfile. After a
+  new push, wait at least 3 days and the project's Renovate day, then go to step 2. A new
+  patch tag (not a digest rebuild of the same tag) arrives as a version bump, not
+  `docker-digests`; record it as such.
