@@ -90,4 +90,9 @@ gh run list -R luckyfoxdesign/maintenance-worker-app --limit 20
 - [ ] В каждом подключённом репо открытых security Issues не больше, чем реальных причин
   (пакет или образ), без дублей по парам CVE × пакет.
 - [ ] За последнюю неделю у каждой routine есть heartbeat start/finish.
+- [ ] Следующий подключаемый проект прошёл через `/connect-project`: владелец ответил на один
+  план, сделал один визит в claude.ai (environment при необходимости и токен), и
+  `mw doctor <name>` = 0 или 3 только из-за первого heartbeat. После выбора environment в
+  вебе `RemoteTrigger get` показал новый `job_config.ccr.environment_id` (перенесено из
+  `08-12-26-workspace-04m-connect-project-skill`: живого подключения на 2026-12-09 не было).
 - [ ] Нет подтверждённых `blocker`/`high` из одного прохода `/review-task`.
