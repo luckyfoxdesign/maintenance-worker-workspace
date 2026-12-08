@@ -71,6 +71,11 @@ gh run list -R luckyfoxdesign/maintenance-worker-app --limit 20
 
 - [ ] Уязвимость в пакете с доступным исправлением прошла путь Issue → fix-PR → зелёный
   CI → automerge → Issue закрыта, без ручных действий.
+- [ ] Пакет с двумя и более CVE дал одну групповую Issue `Security: <N> vulnerabilities in
+  <package>` и один fix-PR, который слит automerge и закрыл Issue; dry-run перед этим
+  показал создание группы и supersede старых per-CVE Issues, если они были открыты
+  (перенесено из `08-12-26-app-04j-security-group-package-findings`: на 2026-12-08 в
+  подключённых репо не было ни package-находок, ни открытых per-CVE Issues).
 - [ ] Два и более fix-PR одного репо слиты automerge без ручных действий: отставший после
   merge первого получил update branch от automerge (`branch update requested`), прошёл CI и
   был слит штатным запуском (перенесено из `04f-security-automerge-update-behind-fix-pr`).
