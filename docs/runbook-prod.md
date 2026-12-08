@@ -38,7 +38,7 @@ SM-09. Never copy private repo names, source lists or evidence URLs to public do
 |---|---|---|
 | Renovate, self-hosted | GitHub Actions of `app/` | daily; manual run with dry-run |
 | Vulnerability scan, vuelta | GitHub Actions of `app/` | daily |
-| Security PR automerge | GitHub Actions of `app/` | every 30 minutes; manual dry-run by default |
+| Security PR automerge | GitHub Actions of `app/` | every 30 minutes (GitHub fires every 8–10 hours); a live run repeats up to 8 passes; manual dry-run by default |
 | Project routine | Claude cloud routine, one per project | weekly on the project's day; API trigger for urgent fixes |
 | CI of a connected repo | GitHub Actions of that repo | every PR |
 | `mw` | host, routine VM, workflows of `app/` | by hand or as a step |
@@ -215,7 +215,11 @@ CI gate (every mode): all Actions runs on the exact PR head SHA must be
 every context must be `success`. The reader is `RENOVATE_TOKEN`, which needs Actions
 read on project repos: fine-grained PATs cannot read check runs or suites. Checks
 from other GitHub Apps are covered only through `mergeable_state == "clean"`.
-Non-green CI skips with `reason=ci_incomplete`. A failed, malformed or truncated
+CI still running (or not started) on a head committed less than 60 minutes ago,
+with nothing failed, skips with `reason=ci_pending`; other non-green CI skips with
+`reason=ci_incomplete`. A live run repeats the full pass up to 8 times, 240 seconds
+apart (job timeout 45 minutes), while a pass reports `merged PR`,
+`branch update requested` or `reason=ci_pending`; dry-run makes one pass. A failed, malformed or truncated
 read is `reason=ci_unreadable` and fails the run, so the workflow alert fires.
 
 `dependencies-only` classifies exact base/head trees, every compare commit page
