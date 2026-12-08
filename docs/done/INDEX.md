@@ -5,6 +5,7 @@
 - 2026-12-08 · [Security automerge доводит пачку fix-PR до конца за один запуск](short/07-12-26-app-04g-security-automerge-follow-pending.md)
 - 2026-12-08 · [Routine запускает security automerge сразу после публикации fix-PR](short/07-12-26-app-04h-routine-dispatch-automerge-after-publish.md)
 - 2026-12-08 · [Allow failed publication to release an unsafe-target claim](short/30-11-26-app-publish-failed-unsafe-target.md)
+- 2026-12-08 · [Security sync dry-run exits on an existing Issue update](short/30-11-26-app-security-sync-dry-run-pipe.md)
 - 2026-12-07 · [Security automerge подтягивает `main` в отставший fix-PR и сливает его](short/06-12-26-app-04f-security-automerge-update-behind-fix-pr.md)
 - 2026-12-06 · [Принять vuelta без forced pull: package Issue в routine доходит до fix-PR](short/03-12-26-app-04c-routine-vuelta-toolchain-adoption.md)
 - 2026-12-06 · [`mw` ci_check читает check runs: проверить токен routine, при 403 перейти на Actions runs](short/05-12-26-app-mw-ci-check-pat-check-runs.md)

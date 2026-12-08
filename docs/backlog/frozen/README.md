@@ -24,7 +24,6 @@ created: 2026-12-05
 | `30-11-26-app-10-security-scan-bun-targets` | Bun: среди подключённых проектов нет Bun-проектов. |
 | `27-11-26-app-09-publish-relative-summary-path` | Routine передаёт абсолютный путь, поэтому баг её не задевает. |
 | `05-12-26-app-status-jq-argv-too-long` | `mw status` — команда оператора, цикл её не вызывает. |
-| `30-11-26-app-security-sync-dry-run-pipe` | Исправление уже в `main` у app (`eeec8ba`), не хватает только закрытия. Оно привязано к SM-06d. |
 
 ## vuelta
 
