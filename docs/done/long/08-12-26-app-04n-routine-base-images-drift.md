@@ -1,6 +1,6 @@
 ---
-type: task
-status: todo
+type: done_long
+status: done
 project: app
 created: 2026-12-08
 area:
@@ -17,10 +17,15 @@ source:
   kind: observation
 ---
 
+**Commits:**
+- app `9bfabc7` — "feat: check base_images against FROM lines in mw doctor"
+- workspace `54991c0` — "docs: describe the mw doctor base-images check"
+
+
 # `mw doctor` ловит отставание `base_images` от строк `FROM`
 
-**Status:** todo, not started
-**Last checked:** 2026-12-08
+**Status:** done
+**Last checked:** 2026-12-10
 
 ## Goal
 
@@ -52,6 +57,14 @@ live `mw doctor` по всем проектам не показывает `fail 
 - Допущение: автоматическую синхронизацию `base_images` (запись из doctor, workflow или
   Renovate) в этой задаче не делаем: doctor остаётся только читающим. Это отдельная идея,
   если ручное исправление начнёт мешать.
+
+- 2026-12-09, при старте: live-сравнение показало отставание у одного проекта (новый тег
+  тестового образа), он исправлен в этой задаче. У второго проекта оба `FROM` закреплены
+  digest'ом и проверкой не видны; его build-стадия делает `npm ci` без `build_ca`. Это вне
+  бюджета задачи (правка в репо проекта) и уходит отдельной задачей.
+- Два старых теста `connect` ждали ноль чтений blob за весь запуск; `connect` заканчивается
+  выводом `mw doctor`, который теперь читает Dockerfile. Тесты уточнены: единственное чтение
+  делает doctor, сам `connect` Dockerfile не читает.
 
 ## Non-goals
 
@@ -107,11 +120,31 @@ Bats-покрытие (stub `gh`):
 
 ## Done When
 
-- [ ] `bash app/scripts/verify.sh` зелёный, bats-случаи из Verification есть и проходят.
-- [ ] `bash scripts/verify.sh` в workspace зелёный.
-- [ ] `base_images` отставшего проекта исправлен, `setup.sh` перегенерирован,
+- [x] `bash app/scripts/verify.sh` зелёный, bats-случаи из Verification есть и проходят.
+- [x] `bash scripts/verify.sh` в workspace зелёный.
+- [x] `base_images` отставшего проекта исправлен, `setup.sh` перегенерирован,
   `routine-config --check` чист.
-- [ ] Live `app/bin/mw doctor` не показывает `base-images` в `fail` ни у одного проекта.
-- [ ] `app/ROUTINE.md` и runbook (шаг про `mw doctor`) описывают проверку `base-images` и
+- [x] Live `app/bin/mw doctor` не показывает `base-images` в `fail` ни у одного проекта.
+- [x] `app/ROUTINE.md` и runbook (шаг про `mw doctor`) описывают проверку `base-images` и
   ручной шаг повторной загрузки `setup.sh` и `MW_BASE_IMAGES`.
-- [ ] Один проход `/review-task` без подтверждённых `blocker`/`high`.
+- [x] Один проход `/review-task` без подтверждённых `blocker`/`high`.
+
+## Verification Evidence
+
+- `bash app/scripts/verify.sh`: rc 0, 315 `ok`, 0 `not ok`, `OK: all configured gates passed`.
+  New bats cases: FROM in `base_images` plus an extra entry → `ok`; new tag missing → `fail`
+  with `next:`; `FROM ${BASE}` → `skip`; unreadable Dockerfile → `fail`, never `ok`; invalid
+  folder → `skip` with no tree read; zero writes (`--method`/`-X`) in the gh log. Two `connect`
+  tests now expect the single Dockerfile read of the final `mw doctor`; `connect` itself
+  still reads none.
+- `bash scripts/verify.sh`: `OK: all workspace gates passed`.
+- Data: app `9bfabc7` changes the lagging project's test image tag in `routine.json` and
+  regenerates `setup.sh`; `bin/mw routine-config --check`: `routine settings: current`. On a
+  copy of the old data the check printed `fail base-images` with that tag and the `next:` step.
+- Live `app/bin/mw doctor`: rc 0, both projects `all checks pass`, `ok base-images` each.
+- Docs: `app/ROUTINE.md` (app `9bfabc7`) and runbook step 6 (workspace `54991c0`) describe the
+  check and the manual upload of `setup.sh` and `MW_BASE_IMAGES` on claude.ai.
+- Review: `NO_BLOCKING_FINDINGS`. Owner step pending: upload the new `setup.sh` and
+  `MW_BASE_IMAGES` to that routine environment (doctor cannot see claude.ai).
+
+[Short summary](../short/08-12-26-app-04n-routine-base-images-drift.md)

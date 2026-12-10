@@ -2,6 +2,7 @@
 # Done index
 
 ## app
+- 2026-12-10 · [`mw doctor` ловит отставание `base_images` от строк `FROM`](short/08-12-26-app-04n-routine-base-images-drift.md)
 - 2026-12-09 · [`mw connect`: подключение проекта одной повторяемой командой](short/08-12-26-app-04l-mw-connect.md)
 - 2026-12-08 · [Security automerge доводит пачку fix-PR до конца за один запуск](short/07-12-26-app-04g-security-automerge-follow-pending.md)
 - 2026-12-08 · [Routine запускает security automerge сразу после публикации fix-PR](short/07-12-26-app-04h-routine-dispatch-automerge-after-publish.md)

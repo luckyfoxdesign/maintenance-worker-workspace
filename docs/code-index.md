@@ -14,12 +14,8 @@
 ### app/bin/mw
 - todo · 03-12-26-app-08-goal-acceptance — «Приёмка основной цели на подключённых проектах»
 - todo · 08-12-26-app-04i-security-automerge-dispatch-live-check — «Живая проверка: security fix-PR сливается сразу после публикации routine»
-- todo · 08-12-26-app-04n-routine-base-images-drift — «`mw doctor` ловит отставание `base_images` от строк `FROM`»
 - todo · 09-12-26-app-04o-connect-repo-order — «`mw connect`: повтор не должен зависеть от порядка repos в реестре»
 - todo · 09-12-26-workspace-04p-connect-project-routine-reuse — «`/connect-project`: повтор фазы 4 не создаёт вторую рутину»
-
-### app/projects
-- todo · 08-12-26-app-04n-routine-base-images-drift — «`mw doctor` ловит отставание `base_images` от строк `FROM`»
 
 ### app/renovate/default.json
 - todo · 03-12-26-app-03c-image-base-update-live-check — «Живая проверка: новый digest базового образа закрывает image Issue»
@@ -31,7 +27,6 @@
 - todo · 00-00-00-app-example-task — «Example Task»
 
 ### app/test/mw.bats
-- todo · 08-12-26-app-04n-routine-base-images-drift — «`mw doctor` ловит отставание `base_images` от строк `FROM`»
 - todo · 09-12-26-app-04o-connect-repo-order — «`mw connect`: повтор не должен зависеть от порядка repos в реестре»
 
 ### vuelta/PROJECT_MAP.md
